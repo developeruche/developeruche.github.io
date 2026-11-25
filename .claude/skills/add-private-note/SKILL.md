@@ -64,12 +64,13 @@ Run from the site root.
 Re-running the script is how you edit a note or re-key it. To change the
 passphrase for every note, update `.private-note-passphrase`, then re-run the
 script for each entry in `data/private-md/notes.json`, using its stored `md`,
-title, date, excerpt and tags. Every page must be re-keyed together, because
+title, date, excerpt, tags and `math` flag. Every page must be re-keyed together, because
 they share one key.
 
 ## Notes
-- Body conversion reuses `add-blog/scripts/md_to_body.py`. KaTeX is not loaded,
-  so private notes should be prose, tables and lists.
+- Body conversion reuses `add-blog/scripts/md_to_body.py`. For notes with LaTeX,
+  pass `--math`: KaTeX then loads after unlocking. Leave it off otherwise, so
+  dollar amounts are not read as math.
 - Encryption uses PBKDF2-SHA256 (600k iterations) and AES-256-GCM, through
   WebCrypto in the page and `cryptography` in Python.
 - Every page uses a fixed per-site salt (`SALT` in the script), so the

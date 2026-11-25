@@ -29,7 +29,8 @@ index also unlocks the notes it links to. A per-site salt still defeats
 precomputed tables; a fresh random IV per page keeps AES-GCM safe.
 
 Body conversion reuses add-blog's md_to_body.py so the note renders like every
-other note. KaTeX is not loaded; private notes are plain prose and tables.
+other note. Pass --math for notes with LaTeX: the page then loads KaTeX after
+unlocking. It is opt-in so dollar amounts in prose are never read as math.
 """
 import argparse, base64, datetime, getpass, html, json, os, re, secrets, subprocess, sys
 from pathlib import Path
@@ -65,9 +66,9 @@ def read_passphrase():
 e = lambda s: html.escape(str(s), quote=True)
 
 
-def encrypt_page(key, slug, title, article_html, dest):
+def encrypt_page(key, slug, title, article_html, dest, math=False):
     """Encrypt the article and write it into the unlock template at dest."""
-    plaintext = json.dumps({"title": title, "html": article_html}, ensure_ascii=False).encode()
+    plaintext = json.dumps({"title": title, "html": article_html, "math": math}, ensure_ascii=False).encode()
     iv = secrets.token_bytes(12)
     ct = AESGCM(key).encrypt(iv, plaintext, None)
     b64 = lambda b: base64.b64encode(b).decode()
@@ -113,6 +114,7 @@ def main():
     ap.add_argument("--excerpt", default="")
     ap.add_argument("--tags", default="")
     ap.add_argument("--date", default=datetime.date.today().isoformat())
+    ap.add_argument("--math", action="store_true", help="typeset LaTeX with KaTeX")
     ap.add_argument("--index-only", action="store_true")
     a = ap.parse_args()
 
@@ -145,12 +147,12 @@ def main():
         + '</header>\n'
         f'<div class="post-body">\n{body}</div>\n'
     )
-    encrypt_page(key, a.slug, a.title, article, ROOT / "private" / a.slug / "index.html")
+    encrypt_page(key, a.slug, a.title, article, ROOT / "private" / a.slug / "index.html", a.math)
 
     # --- manifest (upsert, newest first) + index ---------------------------
     notes = [n for n in notes if n["slug"] != a.slug]
     notes.append({"slug": a.slug, "title": a.title, "date": a.date,
-                  "excerpt": a.excerpt, "tags": tags, "md": str(src)})
+                  "excerpt": a.excerpt, "tags": tags, "md": str(src), "math": a.math})
     notes.sort(key=lambda n: n["date"], reverse=True)
     MANIFEST.write_text(json.dumps(notes, indent=2, ensure_ascii=False) + "\n")
     build_index(key, notes)

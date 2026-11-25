@@ -85,6 +85,39 @@
         lock.innerHTML = '<button type="button">Lock private notes</button>';
         lock.querySelector('button').addEventListener('click', () => { drop(); location.reload(); });
         article.appendChild(lock);
+        // Only notes encrypted with --math load KaTeX. A failed load leaves raw TeX.
+        if (doc.math) typeset(article).catch((e) => console.warn('KaTeX failed to load', e));
+      }
+
+      const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
+      function load(tag, attr, file, integrity) {
+        return new Promise((resolve, reject) => {
+          const el = document.createElement(tag);
+          el.integrity = integrity;
+          el.crossOrigin = 'anonymous';
+          el.referrerPolicy = 'no-referrer';
+          if (tag === 'link') el.rel = 'stylesheet';
+          el.onload = resolve;
+          el.onerror = () => reject(new Error(file));
+          el[attr] = KATEX + file;
+          document.head.appendChild(el);
+        });
+      }
+
+      async function typeset(article) {
+        await load('link', 'href', 'katex.min.css', 'sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+');
+        await load('script', 'src', 'katex.min.js', 'sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg');
+        await load('script', 'src', 'contrib/auto-render.min.js', 'sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk');
+        renderMathInElement(article.querySelector('.post-body'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false }
+          ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+          throwOnError: false
+        });
       }
 
       form.addEventListener('submit', async (ev) => {
