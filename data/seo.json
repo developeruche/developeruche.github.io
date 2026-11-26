@@ -262,9 +262,5 @@
   "/notes/cryptography-zkp/computational-proof-systems/keccak-hash-function/": {
     "title": "Keccak Explained: The Sponge and Keccak-f",
     "description": "How Keccak works: the sponge, padding, absorbing and squeezing, the five steps of Keccak-f, and where its one-way security actually comes from."
-  },
-  "/notes/cryptography-zkp/merkle-hypertrees/": {
-    "title": "Merkle Hypertrees: HSS, XMSS^MT and SLH-DSA Explained",
-    "description": "How Merkle hypertrees work in HSS, XMSS^MT and SLH-DSA: index math, stateful vs stateless signing, h/d trade-offs, fault attacks and tested Python code."
   }
 }
