@@ -1,5 +1,22 @@
 [
   {
+    "title": "Hash-Based Signature Schemes",
+    "slug": "hash-based-signature-schemes",
+    "category": "cryptography-zkp",
+    "date": "2026-11-30",
+    "excerpt": "Study notes from Cryptography 101: Lamport one-time signatures and their fixes, LM-OTS, LMS and HSS from RFC 8554, HORS/HORST few-time signatures, and SPHINCS+ virtual hypertrees.",
+    "tags": [
+      "Post-Quantum Cryptography",
+      "Hash-Based Signatures",
+      "LMS",
+      "SPHINCS+",
+      "Digital Signatures"
+    ],
+    "link": "/notes/cryptography-zkp/hash-based-signature-schemes/",
+    "highlight": true,
+    "thumbnail": null
+  },
+  {
     "title": "Computational Proof Systems",
     "slug": "computational-proof-systems",
     "category": "cryptography-zkp",

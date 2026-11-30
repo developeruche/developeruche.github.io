@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hash-Based Signatures: Lamport, LMS, HSS, SPHINCS+</title>
+  <meta name="description" content="Study notes on hash-based signatures: Lamport OTS, Winternitz chains, LM-OTS and LMS from RFC 8554, HSS, HORS/HORST few-time signatures and SPHINCS+." />
+  <meta name="author" content="Developer Uche" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://developeruche.com/notes/cryptography-zkp/hash-based-signature-schemes/" />
+  <link rel="icon" href="/assets/favicon.ico" />
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Developer Uche" />
+  <meta property="og:title" content="Hash-Based Signatures: Lamport, LMS, HSS, SPHINCS+" />
+  <meta property="og:description" content="Study notes on hash-based signatures: Lamport OTS, Winternitz chains, LM-OTS and LMS from RFC 8554, HSS, HORS/HORST few-time signatures and SPHINCS+." />
+  <meta property="og:url" content="https://developeruche.com/notes/cryptography-zkp/hash-based-signature-schemes/" />
+  <meta property="og:image" content="https://developeruche.com/assets/og/cryptography-zkp.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Blueprint diagram of an arithmetic circuit and polynomial evaluation domain" />
+  <meta property="article:published_time" content="2026-11-30" />
+  <meta property="article:author" content="https://developeruche.com" />
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@developeruche" />
+  <meta name="twitter:creator" content="@developeruche" />
+  <meta name="twitter:title" content="Hash-Based Signatures: Lamport, LMS, HSS, SPHINCS+" />
+  <meta name="twitter:description" content="Study notes on hash-based signatures: Lamport OTS, Winternitz chains, LM-OTS and LMS from RFC 8554, HSS, HORS/HORST few-time signatures and SPHINCS+." />
+  <meta name="twitter:image" content="https://developeruche.com/assets/og/cryptography-zkp.jpg" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Hash-Based Signature Schemes",
+  "description": "Study notes on hash-based signatures: Lamport OTS, Winternitz chains, LM-OTS and LMS from RFC 8554, HSS, HORS/HORST few-time signatures and SPHINCS+.",
+  "url": "https://developeruche.com/notes/cryptography-zkp/hash-based-signature-schemes/",
+  "datePublished": "2026-11-30",
+  "inLanguage": "en",
+  "keywords": "Post-Quantum Cryptography, Hash-Based Signatures, LMS, SPHINCS+, Digital Signatures",
+  "author": {
+    "@type": "Person",
+    "name": "Developer Uche",
+    "url": "https://developeruche.com/",
+    "sameAs": [
+      "https://github.com/developeruche",
+      "https://x.com/developeruche",
+      "https://www.linkedin.com/in/developeruche",
+      "https://hackmd.io/@0xdeveloperuche"
+    ]
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "Cryptography & ZKP Notes",
+    "url": "https://developeruche.com/notes/cryptography-zkp/"
+  },
+  "image": [
+    "https://developeruche.com/assets/og/cryptography-zkp.jpg"
+  ],
+  "dateModified": "2026-11-30",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://developeruche.com/notes/cryptography-zkp/hash-based-signature-schemes/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Developer Uche",
+    "url": "https://developeruche.com/"
+  }
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- KaTeX for LaTeX math (inline $…$ / \(…\) and block $$…$$ / \[…\]) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" />
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/site.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://developeruche.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Notes",
+      "item": "https://developeruche.com/notes"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Cryptography & ZKP Notes",
+      "item": "https://developeruche.com/notes/cryptography-zkp/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Hash-Based Signature Schemes",
+      "item": "https://developeruche.com/notes/cryptography-zkp/hash-based-signature-schemes/"
+    }
+  ]
+}
+  </script>
+  <link rel="alternate" type="application/rss+xml" title="Developer Uche — Blog & Notes" href="/feed.xml" />
+</head>
+<body data-page="notes">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <article class="post container">
+      <a class="back-link" href="/notes/cryptography-zkp/">← Back to Cryptography &amp; ZKP notes</a>
+      <header>
+        <span class="section-label">// STUDY NOTE · CRYPTOGRAPHY &amp; ZKP</span>
+        <h1 class="post-title">Hash-Based Signature Schemes</h1>
+        <p class="post-meta">// <span rel="author">Developer Uche</span> · <time datetime="2026-11-30">2026-11-30</time></p>
+        <div class="meta-tags" style="margin-top: var(--space-sm);">
+          <span>Post-Quantum Cryptography</span>
+          <span>Hash-Based Signatures</span>
+          <span>LMS</span>
+          <span>SPHINCS+</span>
+          <span>Digital Signatures</span>
+        </div>
+      </header>
+
+      <div class="post-body">
+<p>These are my study notes from the <a href="https://cryptography101.ca/hash-based-signature-schemes/" target="_blank" rel="noopener noreferrer">Hash-Based Signature Schemes</a> module of Cryptography 101. They follow the course from Lamport's one-time signature to LMS/HSS and the stateless SPHINCS+ design.</p>
+        <h2>1. Signatures and why hash-based ones</h2>
+        <p>A digital signature lets anyone check two things about some data: that it has not been changed, and who wrote it. A signature scheme has three algorithms:</p>
+        <table><thead><tr><th>Algorithm</th><th>Input</th><th>Output</th></tr></thead><tbody><tr><td>Key generation</td><td>randomness</td><td>private key, public key</td></tr><tr><td>Signing</td><td>private key, message $M$</td><td>signature $\sigma$</td></tr><tr><td>Verification</td><td>public key, $M$, $\sigma$</td><td>accept or reject</td></tr></tbody></table>
+        <p><strong>Why hash-based.</strong> The security of a hash-based scheme rests only on properties of a hash function (preimage and second-preimage resistance). Hash functions are much better understood than the assumptions behind newer post-quantum families such as lattices, and a quantum computer is not known to break them. That conservative footing makes them attractive for long-lived systems such as blockchains.</p>
+        <p><strong>The cost.</strong> Public keys and signatures are much larger than in RSA or elliptic-curve schemes.</p>
+        <h3>The standards</h3>
+        <table><thead><tr><th>Scheme</th><th>Kind</th><th>Standard</th></tr></thead><tbody><tr><td>LMS / HSS (Leighton–Micali)</td><td>stateful</td><td>IETF RFC 8554 (2019), NIST SP 800-208 (2020)</td></tr><tr><td>XMSS / XMSS^MT (eXtended Merkle Signature Scheme)</td><td>stateful</td><td>IETF RFC 8391, NIST SP 800-208</td></tr><tr><td>SPHINCS+ (SLH-DSA)</td><td>stateless</td><td>NIST FIPS 205</td></tr></tbody></table>
+        <h2>2. Lamport one-time signatures</h2>
+        <p>Lamport's OTS gets its security from a hash function rather than a number-theoretic assumption. The hash function ties each secret value to a public one: anyone can check $H(x) = y$, but nobody can find $x$ from $y$.</p>
+        <p>Let $H : \{0,1\}^* \to \{0,1\}^n$.</p>
+        <p><strong>Key generation.</strong> Pick $2n$ random $n$-bit secrets, two for every bit position, and hash each one:</p>
+        <p>$$
+sk = \big(x_{i,0},\, x_{i,1}\big)_{i=0}^{n-1}, \qquad pk = \big(y_{i,b} = H(x_{i,b})\big)_{i,b}
+$$</p>
+        <p><strong>Signing.</strong> Hash the message to a fixed-length digest $h = H(M) = (h_0, \dots, h_{n-1})$. For each bit, reveal the secret that matches it: $\sigma = (x_{0,h_0}, x_{1,h_1}, \dots, x_{n-1,h_{n-1}})$.</p>
+        <p><strong>Verification.</strong> Recompute $h = H(M)$ and accept iff $H(\sigma_i) = y_{i,h_i}$ for every $i$.</p>
+        <h3>A toy run</h3>
+        <p>Take $n = 3$ so the digest has three bits, and say $H(M) = 101$.</p>
+        <table><thead><tr><th>Bit position $i$</th><th>0</th><th>1</th><th>2</th></tr></thead><tbody><tr><td>Digest bit $h_i$</td><td>1</td><td>0</td><td>1</td></tr><tr><td>Revealed secret</td><td>$x_{0,1}$</td><td>$x_{1,0}$</td><td>$x_{2,1}$</td></tr><tr><td>Verifier checks</td><td>$H(\sigma_0) = y_{0,1}$</td><td>$H(\sigma_1) = y_{1,0}$</td><td>$H(\sigma_2) = y_{2,1}$</td></tr></tbody></table>
+        <p>Half of the secrets are now public. If the same key signs a second message with digest $011$, the attacker also learns $x_{0,0}$ and $x_{1,1}$, which already lets them sign the digests $001$ and $111$. That is why a Lamport key must be used <strong>only once</strong>.</p>
+        <h3>Security</h3>
+        <p>A one-time signature scheme is secure if it is <strong>existentially unforgeable</strong> by a computationally bounded adversary who may obtain the signature of <strong>one</strong> message of their choice. Lamport meets this as long as $H$ is preimage resistant (for the revealed and unrevealed secrets) and the message hash is collision resistant.</p>
+        <h3>Efficiency</h3>
+        <table><thead><tr><th>Quantity</th><th>Cost</th></tr></thead><tbody><tr><td>Private key</td><td>$2n$ values of $n$ bits $= 2n^2$ bits</td></tr><tr><td>Public key</td><td>$2n^2$ bits</td></tr><tr><td>Signature</td><td>$n$ values $= n^2$ bits</td></tr><tr><td>Key generation</td><td>$2n$ hash evaluations</td></tr><tr><td>Signing</td><td>1 hash evaluation (the message)</td></tr><tr><td>Verification</td><td>$n + 1$ hash evaluations</td></tr></tbody></table>
+        <p>With $n = 256$: each key is $2 \cdot 256^2 = 131{,}072$ bits $= 16{,}384$ bytes, and a signature is $8{,}192$ bytes.</p>
+        <h2>3. Lamport's problems and their fixes</h2>
+        <p>Lamport's three biggest drawbacks:</p>
+        <ol><li>Large public and private keys.</li><li>Large signatures.</li><li>A private key can be used only once.</li></ol>
+        <h3>Fixing the private key size: derive it from a seed</h3>
+        <p>Instead of storing $2n$ random secrets, store one random $n$-bit seed and derive every component with a pseudorandom function:</p>
+        <p>$$
+x_{i,j} = \mathrm{PRF}(\mathit{seed},\, i,\, j)
+$$</p>
+        <p>The seed is kept secret and saved for later use. The <strong>stored private key</strong> drops from $2n^2$ bits to $n$ bits, which is 32 bytes for $n = 256$. (The signature does not get smaller; the secrets are regenerated when signing.)</p>
+        <h3>Fixing the public key and signature size: Winternitz chains</h3>
+        <p>Keys are $2n^2$ bits and signatures $n^2$ bits because Lamport signs <strong>one bit at a time</strong>. Winternitz's idea (published by Merkle in 1979) is to sign $H(M)$ one <strong>$w$-bit block</strong> at a time using hash chains. One chain covers $w$ bits, so a signature needs about $n/w$ values instead of $n$, plus a short checksum that stops an attacker from moving forward along a chain. This is the <strong>Winternitz One-Time Signature (WOTS)</strong>.</p>
+        <p>I cover WOTS in detail in <a href="/blog/winternitz-one-time-signature/">Understanding the Winternitz One-Time Signature Scheme</a>, so I won't repeat it here.</p>
+        <h3>Fixing one-time use: trees</h3>
+        <p>The third problem is fixed by authenticating many one-time public keys under one root, using a Merkle tree. The rest of this note is about how LMS, HSS and SPHINCS+ do that.</p>
+        <h2>4. LM-OTS: the Leighton–Micali one-time signature</h2>
+        <p>LMS combines WOTS with a Merkle tree, plus extra inputs to every hash that improve security. RFC 8554 defines three layers:</p>
+        <ul><li><strong>LM-OTS</strong>: the one-time signature.</li><li><strong>LMS</strong>: LM-OTS keys at the leaves of a Merkle tree.</li><li><strong>HSS</strong> (Hierarchical Signature System): LMS trees stacked into a hypertree.</li></ul>
+        <p>LM-OTS is essentially WOTS with a few changes. Every hash call is prefixed with:</p>
+        <ul><li>$I$: a 16-byte identifier for the key pair,</li><li>$q$: the number of the leaf (the one-time key) inside the LMS tree,</li><li>the chain index $i$ and step $j$, or a domain-separation constant.</li></ul>
+        <p>Because every hash is unique to its key, leaf, chain and step, an attacker can't reuse work across positions or across users ("multi-target" attacks).</p>
+        <p><strong>Parameters.</strong> $n$ is the hash output length in bits, $w$ is the Winternitz width, $u = \lceil n/w \rceil$ is the number of message blocks, and $\ell$ is $u$ plus the number of checksum blocks.</p>
+        <table><thead><tr><th>Constant</th><th>Name in RFC 8554</th><th>Used for</th></tr></thead><tbody><tr><td><code>0x8080</code></td><td><code>D_PBLC</code></td><td>hashing the chain ends into the public key</td></tr><tr><td><code>0x8181</code></td><td><code>D_MESG</code></td><td>hashing the message</td></tr><tr><td><code>0x8282</code></td><td><code>D_LEAF</code></td><td>LMS leaf nodes</td></tr><tr><td><code>0x8383</code></td><td><code>D_INTR</code></td><td>LMS internal nodes</td></tr></tbody></table>
+        <h3>Key generation</h3>
+        <pre><code>for i = 0 to ℓ-1:
+    select x_i ∈_R {0,1}^n
+    tmp ← x_i
+    for j = 0 to 2^w - 2:
+        tmp ← H(I, q, i, j, tmp)
+    y_i ← tmp
+
+K ← H(I, q, 0x8080, y_0, y_1, ..., y_{ℓ-1})
+
+private key: x = (x_0, x_1, ..., x_{ℓ-1})
+public key:  (I, q, K)</code></pre>
+        <p>Each chain has $2^w - 1$ hash steps from the secret $x_i$ to the end $y_i$.</p>
+        <h3>Signature generation</h3>
+        <p>To sign $M \in \{0,1\}^*$, Alice:</p>
+        <ol><li>Selects a randomizer $C \in_R \{0,1\}^n$.</li><li>Computes $h = H(I, q, \texttt{0x8181}, C, M)$ and splits it into $w$-bit blocks $(h_0, \dots, h_{u-1})$.</li><li>Computes the checksum $\mathrm{csum}(h) = \sum_{i=0}^{u-1} (2^w - 1 - h_i)$ and appends its $w$-bit blocks $(h_u, \dots, h_{\ell-1})$.</li><li>Walks each chain $h_i$ steps from the secret:</li></ol>
+        <pre><code>for i = 0 to ℓ-1:
+    tmp ← x_i
+    for j = 0 to h_i - 1:
+        tmp ← H(I, q, i, j, tmp)
+    s_i ← tmp</code></pre>
+        <p>Alice's signature on $M$ is $(C, s_0, s_1, \dots, s_{\ell-1})$.</p>
+        <h3>Verification</h3>
+        <p>Given $(C, s_0, \dots, s_{\ell-1})$ on $M$, Bob:</p>
+        <ol><li>Computes $h = H(I, q, \texttt{0x8181}, C, M)$ and its blocks $(h_0, \dots, h_{u-1})$.</li><li>Computes $\mathrm{csum}(h)$ and its blocks $(h_u, \dots, h_{\ell-1})$.</li><li>Finishes each chain from where the signature left off:</li></ol>
+        <pre><code>for i = 0 to ℓ-1:
+    tmp ← s_i
+    for j = h_i to 2^w - 2:
+        tmp ← H(I, q, i, j, tmp)
+    y'_i ← tmp
+
+K' ← H(I, q, 0x8080, y'_0, y'_1, ..., y'_{ℓ-1})
+return K' == K</code></pre>
+        <p>The checksum is what makes this one-time secure. Raising any message block $h_i$ (which an attacker <em>can</em> do, by hashing further along a chain) lowers the checksum, and lowering a checksum block would mean walking a chain <em>backwards</em>, which means inverting $H$.</p>
+        <p>In full LMS, Bob doesn't hold $K$ directly. He uses the recomputed $K'$ as a leaf and checks that it leads to the tree's root (next section).</p>
+        <h2>5. LMS: one-time keys under a Merkle tree</h2>
+        <ul><li>An LMS tree has height $h$ and $2^h$ leaves. Leaf $q$ is tied to the LM-OTS public key $K_q$, for $q = 0, \dots, 2^h - 1$.</li><li>SP 800-208 allows heights $h \in \{5, 10, 15, 20, 25\}$.</li><li>Private keys come from one 256-bit random secret $\mathit{SEED}$. Component $i$ of the one-time key for leaf $q$ is</li></ul>
+        <p>$$
+x_{q,i} = H(I,\, q,\, i,\, \texttt{0xff},\, \mathit{SEED})
+$$</p>
+        <p><strong>The tree.</strong> Nodes are numbered from 1 (the root). Node $r$ has children $2r$ and $2r+1$, and the leaves are nodes $2^h$ to $2^{h+1} - 1$:</p>
+        <p>$$
+\text{leaf node } r: \quad T_r = H\big(I,\, r,\, \texttt{0x8282},\, K_{r - 2^h}\big)
+$$</p>
+        <p>$$
+\text{internal node } r: \quad T_r = H\big(I,\, r,\, \texttt{0x8383},\, T_{2r},\, T_{2r+1}\big)
+$$</p>
+        <p>The LMS public key is $(I, T_1)$. A signature with leaf $q$ is the LM-OTS signature plus the authentication path: the $h$ sibling nodes needed to climb from leaf $q$ to $T_1$.</p>
+        <p><strong>LMS is stateful.</strong> The signer must remember which leaves are used and never sign twice with the same $q$. Losing that counter (a restored backup, a cloned VM) means reusing a one-time key, which breaks security.</p>
+        <h2>6. HSS: the hypertree version of LMS</h2>
+        <p>HSS stacks LMS trees: the top tree's leaves sign the roots of trees below, and the bottom trees sign messages. Only the top root is the public key. SP 800-208 permits hypertrees with up to <strong>8 layers</strong>.</p>
+        <p>HSS has two main uses:</p>
+        <ol><li><strong>Many signatures from one public key.</strong> Only the top tree needs computing at key generation; lower trees are built when needed. That makes very large key capacities practical.</li><li><strong>Delegating signing.</strong> One public key can hand separate lower trees to different signers (devices, HSMs). Each signer uses only its own tree, which lowers the risk of two signers reusing the same one-time key.</li></ol>
+        <h2>7. SPHINCS+: a stateless scheme</h2>
+        <p>LMS/HSS and XMSS/XMSS^MT are all <strong>stateful</strong>. SPHINCS+, standardised as SLH-DSA, is <strong>stateless</strong>: the signer keeps no counter.</p>
+        <p><strong>Main idea.</strong> Use a hypertree with a huge number of leaves, so many that picking a leaf at random almost never repeats. To sign, the signer pseudorandomly selects one of those leaf key pairs. A limit on the total number of signatures keeps the chance of reuse negligible.</p>
+        <p>SPHINCS+ has many optimisations. The two main ones are <strong>few-time signatures</strong> and <strong>virtual hypertrees</strong>.</p>
+        <h3>Few-time signature schemes (FTS)</h3>
+        <p>An FTS can be used a small number of times (for example 5 or 10) before its security degrades, unlike an OTS, which can be used only once. This matters for SPHINCS+: if a random leaf is occasionally picked twice, an FTS at the leaf still holds up.</p>
+        <p>The idea is that each signature reveals only a <strong>small fraction</strong> of the private key, whereas a Lamport signature reveals half of it. Examples: HORS, HORST, PORS, FORS (the one SPHINCS+ uses) and HORSIC+.</p>
+        <h3>HORS: Hashing to Obtain a Random Subset</h3>
+        <p>HORS is due to Reyzin and Reyzin (2002). It uses:</p>
+        <ul><li>a preimage-resistant hash function $G : \{0,1\}^n \to \{0,1\}^n$,</li><li>a second-preimage-resistant hash function $H : \{0,1\}^* \to \{0,1\}^n$.</li></ul>
+        <p><strong>Parameters.</strong> $k$ is a divisor of $n$, $m = n/k$ and $t = 2^m$. For example, $n = 256$, $k = 16$, $m = 16$, $t = 65{,}536$.</p>
+        <p><strong>Key generation.</strong> Alice:</p>
+        <ul><li>selects $x_i \in_R \{0,1\}^n$ for $0 \le i \le t-1$,</li><li>computes $y_i = G(x_i)$ for $0 \le i \le t-1$.</li></ul>
+        <p>Her private key is $(x_0, \dots, x_{t-1})$ and her public key is $Y = (y_0, \dots, y_{t-1})$.</p>
+        <p><strong>Signing</strong> $M \in \{0,1\}^*$. Alice:</p>
+        <ol><li>selects a randomizer $C \in_R \{0,1\}^n$,</li><li>computes $h = H(C, M)$,</li><li>writes $h = (h_0, h_1, \dots, h_{k-1})$ with each $h_j \in \{0,1\}^m$, read as a number in $[0, t)$,</li><li>sets $s = (s_0, \dots, s_{k-1})$ with $s_j = x_{h_j}$.</li></ol>
+        <p>The signature is $(C, s)$. It reveals at most $k$ of the $t$ private components ($16$ of $65{,}536$ in the example).</p>
+        <p><strong>Verification</strong> of $(C, s)$ on $M$. Bob:</p>
+        <ol><li>obtains an authentic copy of Alice's public key $Y$,</li><li>computes $h = H(C, M)$ and writes $h = (h_0, \dots, h_{k-1})$,</li><li>accepts iff $G(s_j) = y_{h_j}$ for all $0 \le j \le k-1$.</li></ol>
+        <p><strong>Why "few-time".</strong> A forger needs secrets for all $k$ indices of a new digest. After a few signatures only a small subset of the $t$ secrets is public, so the chance that a fresh digest lands entirely inside it stays tiny. It grows with every signature, so the key must be retired after a few uses.</p>
+        <p><strong>The drawback: a huge public key.</strong> $Y$ has $t$ values, which is $65{,}536 \times 32$ bytes $= 2$ MiB in the example.</p>
+        <p><strong>HORST (HORS with Tree).</strong> Put the $t$ values of $Y$ at the leaves of a Merkle tree of height $m$ (since $t = 2^m$). The root is now Alice's public key, a single $n$-bit value. Each revealed $s_j$ is sent with its authentication path, so the verifier can recompute $y_{h_j} = G(s_j)$ and climb to the root. The public key shrinks and the signature grows.</p>
+        <h3>Virtual hypertrees</h3>
+        <p>A virtual hypertree has $L$ layers, numbered from the top. Each layer is made of Merkle trees of height $d$.</p>
+        <ul><li>Every leaf in layers $1$ to $L-1$ is an <strong>OTS</strong> key pair. Each OTS private key signs the root of the tree beneath it.</li><li>Every leaf in layer $L$ (the bottom) is an <strong>FTS</strong> key pair. FTS private keys sign messages.</li><li>The root $R$ of the top tree is the user's long-term public key.</li></ul>
+        <p>All OTS and FTS private keys are derived from a secret seed with a pseudorandom function, applied to a unique index for each key: the layer number, the tree's identifier within that layer, and the key's position within that tree.</p>
+        <p>So once the seed is chosen the whole hypertree is fully defined, even though it is far too large to ever build. That is the sense in which it is <em>virtual</em>. Any single Merkle tree can still be constructed on demand from the seed, by deriving its OTS or FTS key pairs and then hashing up to compute its nodes.</p>
+        <pre><code>                 R
+            ┌────●────┐                 Layer 1
+            │  P1     │
+            └────●────┘
+                 k1 ──signs──▶ R2
+            ┌────●────┐                 Layer 2
+            │  P2     │
+            └────●────┘
+                 k2
+                 ⋮
+            ┌────●────┐  R_{L-1}        Layer L-1
+            │  P_{L-1}│
+            └────●────┘
+                 k_{L-1} ──signs──▶ R_L
+            ┌────●────┐  R_L            Layer L
+            │  P_L    │
+            └────●────┘
+                 k_L (FTS) ──signs──▶ M</code></pre>
+        <h3>Signature generation</h3>
+        <p>To sign $M$, Alice:</p>
+        <ol><li>Selects a random FTS public key $k_L$ in the bottom layer and signs $M$ with the matching FTS private key.</li><li>Derives the root $R_L$ of the Merkle tree containing $k_L$, and the authentication path $P_L$ for $k_L$.</li><li>Derives the OTS public key $k_{L-1}$ in the layer above, and signs $R_L$ with its private key.</li><li>Reconstructs the root $R_{L-1}$ of the tree containing $k_{L-1}$, and derives its authentication path $P_{L-1}$.</li><li>Continues upward, layer by layer, until reaching $R$.</li></ol>
+        <p>Her signature on $M$ contains:</p>
+        <ul><li>the FTS signature on $M$,</li><li>all the intermediate OTS signatures,</li><li>the public keys $k_1, \dots, k_L$,</li><li>the authentication paths $P_1, \dots, P_L$.</li></ul>
+        <h3>Signature verification</h3>
+        <p>Bob works from the top down:</p>
+        <ol><li>Validates the authentication path $P_1$ from $k_1$ to $R$.</li><li>Verifies the OTS signature on $R_2$ using $k_1$, then validates $P_2$ from $k_2$ to its Merkle root $R_2$.</li><li>Continues downward, layer by layer, until he reaches $k_L$.</li><li>He is now confident that the FTS public key $k_L$ is authentic.</li><li>Finally, he verifies the FTS signature on $M$ with $k_L$.</li></ol>
+        <p>(In SPHINCS+ itself the one-time public keys are not sent; the verifier recomputes each one from its OTS signature, which keeps signatures smaller. The logic is the same.)</p>
+        <h2>8. Summary</h2>
+        <table><thead><tr><th>Scheme</th><th>Type</th><th>Uses per key</th><th>State</th><th>Main idea</th></tr></thead><tbody><tr><td>Lamport</td><td>OTS</td><td>1</td><td>n/a</td><td>reveal one of two secrets per digest bit</td></tr><tr><td>WOTS / LM-OTS</td><td>OTS</td><td>1</td><td>n/a</td><td>hash chains sign $w$ bits at once; checksum</td></tr><tr><td>HORS / HORST / FORS</td><td>FTS</td><td>a few</td><td>n/a</td><td>reveal $k$ of $t$ secrets; tree shrinks the public key</td></tr><tr><td>LMS / XMSS</td><td>many-time</td><td>$2^h$</td><td>stateful</td><td>one-time keys under a Merkle tree</td></tr><tr><td>HSS / XMSS^MT</td><td>many-time</td><td>$2^{\text{total height}}$</td><td>stateful</td><td>trees of trees (hypertree)</td></tr><tr><td>SPHINCS+ / SLH-DSA</td><td>many-time</td><td>bounded, very large</td><td>stateless</td><td>random leaf in a virtual hypertree; FTS at the bottom</td></tr></tbody></table>
+        <h2>9. What I want to explore next</h2>
+        <ul><li>Survey the main hash-based one-time signature schemes in depth, and try to design a better one.</li><li>Find efficient ways to build a many-time signature scheme from a one-time scheme, both stateful and stateless.</li></ul>
+        <h2>References</h2>
+        <ul><li>Cryptography 101, <a href="https://cryptography101.ca/hash-based-signature-schemes/" target="_blank" rel="noopener noreferrer">Hash-Based Signature Schemes</a>.</li><li>D. McGrew, M. Curcio, S. Fluhrer, <a href="https://www.rfc-editor.org/rfc/rfc8554" target="_blank" rel="noopener noreferrer">RFC 8554: Leighton–Micali Hash-Based Signatures</a> (2019).</li><li>A. Hülsing et al., <a href="https://www.rfc-editor.org/rfc/rfc8391" target="_blank" rel="noopener noreferrer">RFC 8391: XMSS</a> (2018).</li><li>NIST <a href="https://csrc.nist.gov/pubs/sp/800/208/final" target="_blank" rel="noopener noreferrer">SP 800-208</a>, Recommendation for Stateful Hash-Based Signature Schemes (2020).</li><li>NIST <a href="https://csrc.nist.gov/pubs/fips/205/final" target="_blank" rel="noopener noreferrer">FIPS 205</a>, Stateless Hash-Based Digital Signature Standard (2024).</li><li>L. Reyzin, N. Reyzin, "Better than BiBa: Short One-Time Signatures with Fast Signing and Verifying" (ACISP 2002).</li></ul>
+      </div>
+      <!-- RELATED:START -->
+      <aside class="related" aria-label="Related reading">
+        <span class="section-label">// RELATED READING</span>
+        <ul class="related-list">
+          <li><a href="/notes/cryptography-zkp/rapidly-verifiable-xmss/">Rapidly Verifiable XMSS Signatures</a><span>How XMSS and WOTS+ work, and how a counter search at signing time makes hash-based signatures verify up to 1.44× faster on embedded devices.</span></li>
+          <li><a href="/notes/cryptography-zkp/computational-proof-systems/">Computational Proof Systems</a><span>A study book on zero-knowledge proofs: circuits, R1CS and QAP, polynomial commitments, sum-check, GKR, Groth16, PLONK and lookups, with Rust code.</span></li>
+        </ul>
+      </aside>
+      <!-- RELATED:END -->
+
+      <a class="back-link" href="/notes/cryptography-zkp/" style="margin-top: var(--space-lg);">← Back to Cryptography &amp; ZKP notes</a>
+    </article>
+  </main>
+
+  <div id="site-footer"></div>
+  <script type="module">
+    import { mountLayout } from '/assets/js/layout.js';
+    mountLayout();
+  </script>
+  <!-- KaTeX auto-render: typeset math in the note body after load -->
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      if (typeof renderMathInElement === 'undefined') return;
+      renderMathInElement(document.querySelector('.post-body'), {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '\\[', right: '\\]', display: true },
+          { left: '$', right: '$', display: false },
+          { left: '\\(', right: '\\)', display: false }
+        ],
+        ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+        throwOnError: false
+      });
+    });
+  </script>
+</body>
+</html>
