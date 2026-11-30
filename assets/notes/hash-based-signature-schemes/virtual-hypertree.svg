@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 932" role="img" aria-labelledby="t d">
+<title id="t">Virtual hypertree signature</title>
+<desc id="d">L layers of Merkle trees. In each tree an authentication path P_i climbs from leaf k_i to the tree root. Each OTS key k_i signs the root of the tree below it, and the FTS key k_L at the bottom signs the message M. The top root R is the public key.</desc>
+<rect width="680" height="932" fill="#F4F2EC"/>
+<path d="M300,46 L204,150 L396,150 Z" fill="#FCFBF8" stroke="#1B3A6B" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M300.0,46.0 L309.0,72.0 L318.0,98.0 L327.0,124.0 L336.0,150.0" fill="none" stroke="#1B3A6B" stroke-width="2"/>
+<line x1="309.0" y1="72.0" x2="295.0" y2="72.0" stroke="#C9D0DB" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="295.0" cy="72.0" r="4" fill="#FCFBF8" stroke="#54627A" stroke-width="1.4"/>
+<line x1="318.0" y1="98.0" x2="297.8" y2="98.0" stroke="#C9D0DB" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="297.8" cy="98.0" r="4" fill="#FCFBF8" stroke="#54627A" stroke-width="1.4"/>
+<line x1="327.0" y1="124.0" x2="296.8" y2="124.0" stroke="#C9D0DB" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="296.8" cy="124.0" r="4" fill="#FCFBF8" stroke="#54627A" stroke-width="1.4"/>
+<line x1="336.0" y1="150.0" x2="295.7" y2="150.0" stroke="#C9D0DB" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="295.7" cy="150.0" r="4" fill="#FCFBF8" stroke="#54627A" stroke-width="1.4"/>
+<circle cx="309.0" cy="72.0" r="3.2" fill="#1B3A6B"/>
+<circle cx="318.0" cy="98.0" r="3.2" fill="#1B3A6B"/>
+<circle cx="327.0" cy="124.0" r="3.2" fill="#1B3A6B"/>
+<circle cx="300" cy="46" r="5.5" fill="#0B1A2E"/>
+<circle cx="336" cy="150" r="5.5" fill="#0B1A2E"/>
+<text x="300" y="34" font-family="'KaTeX_Math', 'Times New Roman', Times, serif" font-style="italic" font-size="22" fill="#0B1A2E" text-anchor="middle">R</text>
+<text x="286.0" y="103.0" font-family="'KaTeX_Math', 'Times New Roman', Times, serif" font-style="italic" font-size="17" fill="#54627A" text-anchor="end">P<tspan font-size="11" dy="5" font-style="normal">1</tspan></text>
+<text x="324" y="172" font-family="'KaTeX_Math', 'Times New Roman', Times, serif" font-style="italic" font-size="19" fill="#0B1A2E" text-anchor="end">k<tspan font-size="12" dy="5" font-style="normal">1</tspan></text>
+<text x="560" y="102.0" font-family="'Share Tech Mono', ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#0B1A2E" text-anchor="start" font-weight="normal" letter-spacing="0.04em">LAYER 1</text>
+<line x1="548" y1="54" x2="548" y2="150" stroke="#C9D0DB" stroke-width="1"/>
+<text x="120" y="40" font-family="'Share Tech Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#54627A" text-anchor="start" font-weight="normal" letter-spacing="0.04em">public key</text>
+<line x1="192" y1="36" x2="282" y2="36" stroke="#C9D0DB" stroke-width="1"/>
+<line x1="336" y1="156" x2="336" y2="209" stroke="#0B1A2E" stroke-width="1.6"/>
+<path d="M331,208 L341,208 L336,217 Z" fill="#0B1A2E"/>
+<text x="346" y="197.0" font-family="'Share Tech Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#54627A" text-anchor="start" font-weight="normal" letter-spacing="0.04em">OTS signs</text>
+<path d="M336,224 L240,328 L432,328 Z" fill="#FCFBF8" stroke="#1B3A6B" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M336.0,224.0 L326.0,250.0 L316.0,276.0 L306.0,302.0 L296.0,328.0" fill="none" stroke="#1B3A6B" stroke-width="2"/>
+<line x1="326.0" y1="250.0" x2="340.0" y2="250.0" stroke="#C9D0DB" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="340.0" cy="250.0" r="4" fill="#FCFBF8" stroke="#54627A" stroke-width="1.4"/>
+<line x1="316.0" y1="276.0" x2="336.2" y2="276.0" stroke="#C9D0DB" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="336.2" cy="276.0" r="4" fill="#FCFBF8" stroke="#54627A" stroke-width="1.4"/>
+<line x1="306.0" y1="302.0" x2="336.2" y2="302.0" stroke="#C9D0DB" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="336.2" cy="302.0" r="4" fill="#FCFBF8" stroke="#54627A" stroke-width="1.4"/>
+<line x1="296.0" y1="328.0" x2="336.3" y2="328.0" stroke="#C9D0DB" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="336.3" cy="328.0" r="4" fill="#FCFBF8" stroke="#54627A" stroke-width="1.4"/>
+<circle cx="326.0" cy="250.0" r="3.2" fill="#1B3A6B"/>
+<circle cx="316.0" cy="276.0" r="3.2" fill="#1B3A6B"/>
+<circle cx="306.0" cy="302.0" r="3.2" fill="#1B3A6B"/>
+<circle cx="336" cy="224" r="5.5" fill="#0B1A2E"/>
+<circle cx="296" cy="328" r="5.5" fill="#0B1A2E"/>
+<text x="350" y="228" font-family="'KaTeX_Math', 'Times New Roman', Times, serif" font-style="italic" font-size="19" fill="#0B1A2E" text-anchor="start">R<tspan font-size="12" dy="5" font-style="normal">2</tspan></text>
+<text x="348.0" y="281.0" font-family="'KaTeX_Math', 'Times New Roman', Times, serif" font-style="italic" font-size="17" fill="#54627A" text-anchor="start">P<tspan font-size="11" dy="5" font-style="normal">2</tspan></text>
+<text x="284" y="350" font-family="'KaTeX_Math', 'Times New Roman', Times, serif" font-style="italic" font-size="19" fill="#0B1A2E" text-anchor="end">k<tspan font-size="12" dy="5" font-style="normal">2</tspan></text>
+<text x="560" y="280.0" font-family="'Share Tech Mono', ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#0B1A2E" text-anchor="start" font-weight="normal" letter-spacing="0.04em">LAYER 2</text>
+<line x1="548" y1="232" x2="548" y2="328" stroke="#C9D0DB" stroke-width="1"/>
+<line x1="296" y1="334" x2="296" y2="350" stroke="#0B1A2E" stroke-width="1.6"/>
+<circle cx="296" cy="364" r="2.6" fill="#0B1A2E"/>
+<circle cx="296" cy="377" r="2.6" fill="#0B1A2E"/>
+<circle cx="296" cy="390" r="2.6" fill="#0B1A2E"/>
+<circle cx="584" cy="364" r="2.6" fill="#54627A"/>
+<circle cx="584" cy="377" r="2.6" fill="#54627A"/>
+<circle cx="584" cy="390" r="2.6" fill="#54627A"/>
+<line x1="296" y1="400" x2="296" y2="433" stroke="#0B1A2E" stroke-width="1.6"/>
+<path d="M291,432 L301,432 L296,441 Z" fill="#0B1A2E"/>
+<path d="M296,448 L200,552 L392,552 Z" fill="#FCFBF8" stroke="#1B3A6B" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M296.0,448.0 L305.5,474.0 L315.0,500.0 L324.5,526.0 L334.0,552.0" fill="none" stroke="#1B3A6B" stroke-width="2"/>
+<line x1="305.5" y1="474.0" x2="291.5" y2="474.0" stroke="#C9D0DB" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="291.5" cy="474.0" r="4" fill="#FCFBF8" stroke="#54627A" stroke-width="1.4"/>
+<line x1="315.0" y1="500.0" x2="294.8" y2="500.0" stroke="#C9D0DB" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="294.8" cy="500.0" r="4" fill="#FCFBF8" stroke="#54627A" stroke-width="1.4"/>
+<line x1="324.5" y1="526.0" x2="294.3" y2="526.0" stroke="#C9D0DB" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="294.3" cy="526.0" r="4" fill="#FCFBF8" stroke="#54627A" stroke-width="1.4"/>
+<line x1="334.0" y1="552.0" x2="293.7" y2="552.0" stroke="#C9D0DB" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="293.7" cy="552.0" r="4" fill="#FCFBF8" stroke="#54627A" stroke-width="1.4"/>
+<circle cx="305.5" cy="474.0" r="3.2" fill="#1B3A6B"/>
+<circle cx="315.0" cy="500.0" r="3.2" fill="#1B3A6B"/>
+<circle cx="324.5" cy="526.0" r="3.2" fill="#1B3A6B"/>
+<circle cx="296" cy="448" r="5.5" fill="#0B1A2E"/>
+<circle cx="334" cy="552" r="5.5" fill="#0B1A2E"/>
+<text x="310" y="452" font-family="'KaTeX_Math', 'Times New Roman', Times, serif" font-style="italic" font-size="19" fill="#0B1A2E" text-anchor="start">R<tspan font-size="12" dy="5" font-style="normal">L−1</tspan></text>
+<text x="283.0" y="505.0" font-family="'KaTeX_Math', 'Times New Roman', Times, serif" font-style="italic" font-size="17" fill="#54627A" text-anchor="end">P<tspan font-size="11" dy="5" font-style="normal">L−1</tspan></text>
+<text x="322" y="574" font-family="'KaTeX_Math', 'Times New Roman', Times, serif" font-style="italic" font-size="19" fill="#0B1A2E" text-anchor="end">k<tspan font-size="12" dy="5" font-style="normal">L−1</tspan></text>
+<text x="560" y="504.0" font-family="'Share Tech Mono', ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#0B1A2E" text-anchor="start" font-weight="normal" letter-spacing="0.04em">LAYER L−1</text>
+<line x1="548" y1="456" x2="548" y2="552" stroke="#C9D0DB" stroke-width="1"/>
+<line x1="334" y1="558" x2="334" y2="611" stroke="#0B1A2E" stroke-width="1.6"/>
+<path d="M329,610 L339,610 L334,619 Z" fill="#0B1A2E"/>
+<text x="344" y="599.0" font-family="'Share Tech Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#54627A" text-anchor="start" font-weight="normal" letter-spacing="0.04em">OTS signs</text>
+<path d="M334,626 L238,730 L430,730 Z" fill="#FCFBF8" stroke="#1B3A6B" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M334.0,626.0 L325.5,652.0 L317.0,678.0 L308.5,704.0 L300.0,730.0" fill="none" stroke="#1B3A6B" stroke-width="2"/>
+<line x1="325.5" y1="652.0" x2="339.5" y2="652.0" stroke="#C9D0DB" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="339.5" cy="652.0" r="4" fill="#FCFBF8" stroke="#54627A" stroke-width="1.4"/>
+<line x1="317.0" y1="678.0" x2="337.2" y2="678.0" stroke="#C9D0DB" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="337.2" cy="678.0" r="4" fill="#FCFBF8" stroke="#54627A" stroke-width="1.4"/>
+<line x1="308.5" y1="704.0" x2="338.7" y2="704.0" stroke="#C9D0DB" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="338.7" cy="704.0" r="4" fill="#FCFBF8" stroke="#54627A" stroke-width="1.4"/>
+<line x1="300.0" y1="730.0" x2="340.3" y2="730.0" stroke="#C9D0DB" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="340.3" cy="730.0" r="4" fill="#FCFBF8" stroke="#54627A" stroke-width="1.4"/>
+<circle cx="325.5" cy="652.0" r="3.2" fill="#1B3A6B"/>
+<circle cx="317.0" cy="678.0" r="3.2" fill="#1B3A6B"/>
+<circle cx="308.5" cy="704.0" r="3.2" fill="#1B3A6B"/>
+<circle cx="334" cy="626" r="5.5" fill="#0B1A2E"/>
+<circle cx="300" cy="730" r="5.5" fill="#0B1A2E"/>
+<text x="348" y="630" font-family="'KaTeX_Math', 'Times New Roman', Times, serif" font-style="italic" font-size="19" fill="#0B1A2E" text-anchor="start">R<tspan font-size="12" dy="5" font-style="normal">L</tspan></text>
+<text x="349.0" y="683.0" font-family="'KaTeX_Math', 'Times New Roman', Times, serif" font-style="italic" font-size="17" fill="#54627A" text-anchor="start">P<tspan font-size="11" dy="5" font-style="normal">L</tspan></text>
+<text x="288" y="752" font-family="'KaTeX_Math', 'Times New Roman', Times, serif" font-style="italic" font-size="19" fill="#0B1A2E" text-anchor="end">k<tspan font-size="12" dy="5" font-style="normal">L</tspan></text>
+<text x="560" y="682.0" font-family="'Share Tech Mono', ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#0B1A2E" text-anchor="start" font-weight="normal" letter-spacing="0.04em">LAYER L</text>
+<line x1="548" y1="634" x2="548" y2="730" stroke="#C9D0DB" stroke-width="1"/>
+<text x="560" y="700.0" font-family="'Share Tech Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#54627A" text-anchor="start" font-weight="normal" letter-spacing="0.04em">(FTS leaves)</text>
+<line x1="300" y1="736" x2="300" y2="787" stroke="#0B1A2E" stroke-width="1.6"/>
+<path d="M295,786 L305,786 L300,795 Z" fill="#0B1A2E"/>
+<text x="310" y="777.0" font-family="'Share Tech Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#54627A" text-anchor="start" font-weight="normal" letter-spacing="0.04em">FTS signs</text>
+<text x="300" y="818" font-family="'KaTeX_Math', 'Times New Roman', Times, serif" font-style="italic" font-size="24" fill="#0B1A2E" text-anchor="middle">M</text>
+<circle cx="40" cy="856" r="3.2" fill="#1B3A6B"/>
+<line x1="28" y1="856" x2="52" y2="856" stroke="#1B3A6B" stroke-width="2"/>
+<text x="62" y="860" font-family="'Share Tech Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#54627A" text-anchor="start" font-weight="normal" letter-spacing="0.04em">route from leaf k to root R</text>
+<circle cx="40" cy="880" r="4" fill="#FCFBF8" stroke="#54627A" stroke-width="1.4"/>
+<text x="62" y="884" font-family="'Share Tech Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#54627A" text-anchor="start" font-weight="normal" letter-spacing="0.04em">sibling nodes = authentication path P</text>
+</svg>

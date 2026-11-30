@@ -278,26 +278,7 @@ All OTS and FTS private keys are derived from a secret seed with a pseudorandom 
 
 So once the seed is chosen the whole hypertree is fully defined, even though it is far too large to ever build. That is the sense in which it is *virtual*. Any single Merkle tree can still be constructed on demand from the seed, by deriving its OTS or FTS key pairs and then hashing up to compute its nodes.
 
-```text
-                 R
-            ┌────●────┐                 Layer 1
-            │  P1     │
-            └────●────┘
-                 k1 ──signs──▶ R2
-            ┌────●────┐                 Layer 2
-            │  P2     │
-            └────●────┘
-                 k2
-                 ⋮
-            ┌────●────┐  R_{L-1}        Layer L-1
-            │  P_{L-1}│
-            └────●────┘
-                 k_{L-1} ──signs──▶ R_L
-            ┌────●────┐  R_L            Layer L
-            │  P_L    │
-            └────●────┘
-                 k_L (FTS) ──signs──▶ M
-```
+![Virtual hypertree: L layers of Merkle trees. In each tree an authentication path climbs from leaf k_i to its root; each OTS key k_i signs the root of the tree below, and the FTS key k_L at the bottom signs the message M. The top root R is the public key.](assets/notes/hash-based-signature-schemes/virtual-hypertree.svg)
 
 ### Signature generation
 

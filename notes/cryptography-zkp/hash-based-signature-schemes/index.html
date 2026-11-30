@@ -258,24 +258,7 @@ $$</p>
         <ul><li>Every leaf in layers $1$ to $L-1$ is an <strong>OTS</strong> key pair. Each OTS private key signs the root of the tree beneath it.</li><li>Every leaf in layer $L$ (the bottom) is an <strong>FTS</strong> key pair. FTS private keys sign messages.</li><li>The root $R$ of the top tree is the user's long-term public key.</li></ul>
         <p>All OTS and FTS private keys are derived from a secret seed with a pseudorandom function, applied to a unique index for each key: the layer number, the tree's identifier within that layer, and the key's position within that tree.</p>
         <p>So once the seed is chosen the whole hypertree is fully defined, even though it is far too large to ever build. That is the sense in which it is <em>virtual</em>. Any single Merkle tree can still be constructed on demand from the seed, by deriving its OTS or FTS key pairs and then hashing up to compute its nodes.</p>
-        <pre><code>                 R
-            ┌────●────┐                 Layer 1
-            │  P1     │
-            └────●────┘
-                 k1 ──signs──▶ R2
-            ┌────●────┐                 Layer 2
-            │  P2     │
-            └────●────┘
-                 k2
-                 ⋮
-            ┌────●────┐  R_{L-1}        Layer L-1
-            │  P_{L-1}│
-            └────●────┘
-                 k_{L-1} ──signs──▶ R_L
-            ┌────●────┐  R_L            Layer L
-            │  P_L    │
-            └────●────┘
-                 k_L (FTS) ──signs──▶ M</code></pre>
+        <p><img src="/assets/notes/hash-based-signature-schemes/virtual-hypertree.svg" alt="Virtual hypertree: L layers of Merkle trees. In each tree an authentication path climbs from leaf k_i to its root; each OTS key k_i signs the root of the tree below, and the FTS key k_L at the bottom signs the message M. The top root R is the public key." loading="lazy" /></p>
         <h3>Signature generation</h3>
         <p>To sign $M$, Alice:</p>
         <ol><li>Selects a random FTS public key $k_L$ in the bottom layer and signs $M$ with the matching FTS private key.</li><li>Derives the root $R_L$ of the Merkle tree containing $k_L$, and the authentication path $P_L$ for $k_L$.</li><li>Derives the OTS public key $k_{L-1}$ in the layer above, and signs $R_L$ with its private key.</li><li>Reconstructs the root $R_{L-1}$ of the tree containing $k_{L-1}$, and derives its authentication path $P_{L-1}$.</li><li>Continues upward, layer by layer, until reaching $R$.</li></ol>
