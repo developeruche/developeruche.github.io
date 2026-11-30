@@ -558,6 +558,10 @@ body::before {
 }
 .post-body th, .post-body td { border: var(--border-1) solid var(--color-border); padding: var(--space-8) var(--space-12); text-align: left; }
 .post-body th { color: var(--color-text); background: var(--color-surface); }
+/* Long unbroken inline values (hashes, hex) wrap instead of widening the page or table. */
+.post-body :not(pre) > code { overflow-wrap: anywhere; }
+/* On phones, a table that still can't fit scrolls inside itself, not the page. */
+@media (max-width: 640px) { .post-body table { display: block; overflow-x: auto; } }
 .back-link { color: var(--color-accent); font-size: var(--text-sm); font-weight: var(--font-weight-bold); display: inline-block; margin-bottom: var(--space-md); }
 
 /* ── Reveal animations ─────────────────────────────────────────────────── */

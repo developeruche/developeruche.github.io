@@ -15,6 +15,14 @@
       <category>Post-Quantum Cryptography</category><category>Hash-Based Signatures</category><category>LMS</category><category>SPHINCS+</category><category>Digital Signatures</category>
     </item>
     <item>
+      <title>Lamport One-Time Signatures: A Worked Example</title>
+      <link>https://developeruche.com/notes/cryptography-zkp/lamport-ots-worked-example/</link>
+      <guid isPermaLink="true">https://developeruche.com/notes/cryptography-zkp/lamport-ots-worked-example/</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Lamport&#x27;s one-time signature run by hand with n = 8 and real Keccak-256 hashes: key generation, signing the message &quot;PQ&quot;, and verification.</description>
+      <category>Post-Quantum Cryptography</category><category>Hash-Based Signatures</category><category>Lamport</category><category>Digital Signatures</category>
+    </item>
+    <item>
       <title>Computational Proof Systems</title>
       <link>https://developeruche.com/notes/cryptography-zkp/computational-proof-systems/</link>
       <guid isPermaLink="true">https://developeruche.com/notes/cryptography-zkp/computational-proof-systems/</guid>

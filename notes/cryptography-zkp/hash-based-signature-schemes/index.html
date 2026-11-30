@@ -150,6 +150,7 @@ $$</p>
         <p>Take $n = 3$ so the digest has three bits, and say $H(M) = 101$.</p>
         <table><thead><tr><th>Bit position $i$</th><th>0</th><th>1</th><th>2</th></tr></thead><tbody><tr><td>Digest bit $h_i$</td><td>1</td><td>0</td><td>1</td></tr><tr><td>Revealed secret</td><td>$x_{0,1}$</td><td>$x_{1,0}$</td><td>$x_{2,1}$</td></tr><tr><td>Verifier checks</td><td>$H(\sigma_0) = y_{0,1}$</td><td>$H(\sigma_1) = y_{1,0}$</td><td>$H(\sigma_2) = y_{2,1}$</td></tr></tbody></table>
         <p>Half of the secrets are now public. If the same key signs a second message with digest $011$, the attacker also learns $x_{0,0}$ and $x_{1,1}$, which already lets them sign the digests $001$ and $111$. That is why a Lamport key must be used <strong>only once</strong>.</p>
+        <p>For a full run with real Keccak-256 values, see <a href="/notes/cryptography-zkp/lamport-ots-worked-example/">Lamport One-Time Signatures: A Worked Example</a>.</p>
         <h3>Security</h3>
         <p>A one-time signature scheme is secure if it is <strong>existentially unforgeable</strong> by a computationally bounded adversary who may obtain the signature of <strong>one</strong> message of their choice. Lamport meets this as long as $H$ is preimage resistant (for the revealed and unrevealed secrets) and the message hash is collision resistant.</p>
         <h3>Efficiency</h3>
@@ -295,6 +296,7 @@ $$</p>
       <aside class="related" aria-label="Related reading">
         <span class="section-label">// RELATED READING</span>
         <ul class="related-list">
+          <li><a href="/notes/cryptography-zkp/lamport-ots-worked-example/">Lamport One-Time Signatures: A Worked Example</a><span>Lamport&#x27;s one-time signature run by hand with n = 8 and real Keccak-256 hashes: key generation, signing the message &quot;PQ&quot;, and verification.</span></li>
           <li><a href="/notes/cryptography-zkp/rapidly-verifiable-xmss/">Rapidly Verifiable XMSS Signatures</a><span>How XMSS and WOTS+ work, and how a counter search at signing time makes hash-based signatures verify up to 1.44× faster on embedded devices.</span></li>
           <li><a href="/notes/cryptography-zkp/computational-proof-systems/">Computational Proof Systems</a><span>A study book on zero-knowledge proofs: circuits, R1CS and QAP, polynomial commitments, sum-check, GKR, Groth16, PLONK and lookups, with Rust code.</span></li>
         </ul>

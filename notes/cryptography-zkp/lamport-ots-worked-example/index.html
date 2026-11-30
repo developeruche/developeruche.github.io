@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lamport One-Time Signatures: A Worked Example — Developer Uche</title>
+  <meta name="description" content="Lamport&#x27;s one-time signature run by hand with n = 8 and real Keccak-256 hashes: key generation, signing the message &quot;PQ&quot;, and verification." />
+  <meta name="author" content="Developer Uche" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://developeruche.com/notes/cryptography-zkp/lamport-ots-worked-example/" />
+  <link rel="icon" href="/assets/favicon.ico" />
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Developer Uche" />
+  <meta property="og:title" content="Lamport One-Time Signatures: A Worked Example" />
+  <meta property="og:description" content="Lamport&#x27;s one-time signature run by hand with n = 8 and real Keccak-256 hashes: key generation, signing the message &quot;PQ&quot;, and verification." />
+  <meta property="og:url" content="https://developeruche.com/notes/cryptography-zkp/lamport-ots-worked-example/" />
+  <meta property="og:image" content="https://developeruche.com/assets/og/cryptography-zkp.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Blueprint diagram of an arithmetic circuit and polynomial evaluation domain" />
+  <meta property="article:published_time" content="2026-11-30" />
+  <meta property="article:author" content="https://developeruche.com" />
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@developeruche" />
+  <meta name="twitter:creator" content="@developeruche" />
+  <meta name="twitter:title" content="Lamport One-Time Signatures: A Worked Example" />
+  <meta name="twitter:description" content="Lamport&#x27;s one-time signature run by hand with n = 8 and real Keccak-256 hashes: key generation, signing the message &quot;PQ&quot;, and verification." />
+  <meta name="twitter:image" content="https://developeruche.com/assets/og/cryptography-zkp.jpg" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Lamport One-Time Signatures: A Worked Example",
+  "description": "Lamport's one-time signature run by hand with n = 8 and real Keccak-256 hashes: key generation, signing the message \"PQ\", and verification.",
+  "url": "https://developeruche.com/notes/cryptography-zkp/lamport-ots-worked-example/",
+  "datePublished": "2026-11-30",
+  "inLanguage": "en",
+  "keywords": "Post-Quantum Cryptography, Hash-Based Signatures, Lamport, Digital Signatures",
+  "author": {
+    "@type": "Person",
+    "name": "Developer Uche",
+    "url": "https://developeruche.com/",
+    "sameAs": [
+      "https://github.com/developeruche",
+      "https://x.com/developeruche",
+      "https://www.linkedin.com/in/developeruche",
+      "https://hackmd.io/@0xdeveloperuche"
+    ]
+  },
+  "isPartOf": {
+    "@type": "CollectionPage",
+    "name": "Cryptography & ZKP Notes",
+    "url": "https://developeruche.com/notes/cryptography-zkp/"
+  },
+  "image": [
+    "https://developeruche.com/assets/og/cryptography-zkp.jpg"
+  ],
+  "dateModified": "2026-11-30",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://developeruche.com/notes/cryptography-zkp/lamport-ots-worked-example/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Developer Uche",
+    "url": "https://developeruche.com/"
+  }
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- KaTeX for LaTeX math (inline $…$ / \(…\) and block $$…$$ / \[…\]) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" />
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/site.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://developeruche.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Notes",
+      "item": "https://developeruche.com/notes"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Cryptography & ZKP Notes",
+      "item": "https://developeruche.com/notes/cryptography-zkp/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Lamport One-Time Signatures: A Worked Example",
+      "item": "https://developeruche.com/notes/cryptography-zkp/lamport-ots-worked-example/"
+    }
+  ]
+}
+  </script>
+  <link rel="alternate" type="application/rss+xml" title="Developer Uche — Blog & Notes" href="/feed.xml" />
+</head>
+<body data-page="notes">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <article class="post container">
+      <a class="back-link" href="/notes/cryptography-zkp/">← Back to Cryptography &amp; ZKP notes</a>
+      <header>
+        <span class="section-label">// STUDY NOTE · CRYPTOGRAPHY &amp; ZKP</span>
+        <h1 class="post-title">Lamport One-Time Signatures: A Worked Example</h1>
+        <p class="post-meta">// <span rel="author">Developer Uche</span> · <time datetime="2026-11-30">2026-11-30</time></p>
+        <div class="meta-tags" style="margin-top: var(--space-sm);">
+          <span>Post-Quantum Cryptography</span>
+          <span>Hash-Based Signatures</span>
+          <span>Lamport</span>
+          <span>Digital Signatures</span>
+        </div>
+      </header>
+
+      <div class="post-body">
+<h2>Setup and notation</h2>
+        <p>This note runs Lamport's one-time signature (OTS) end to end with a toy security parameter $n = 8$, so every value fits on one line and students can check each step by hand. Every hash value below is a real Keccak-256 output (the Ethereum variant, not NIST SHA3-256).</p>
+        <p><strong>Security parameter.</strong> $n = 8$ bits. Messages are first hashed to an 8-bit digest, so a key pair has 8 positions, each with a "0" slot and a "1" slot.</p>
+        <p><strong>Hash function.</strong> We use Keccak-256 and keep only the last $n = 8$ bits of its output, i.e. its final byte (the last two hex characters):</p>
+        <p>$$
+H : \{0,1\}^* \rightarrow \{0,1\}^8, \qquad H(x) = \mathrm{Keccak256}(x) \bmod 2^8
+$$</p>
+        <p>Example: Keccak256(<code>0x3a</code>) = <code>0x96d2…650c</code>, so $H(\texttt{0x3a})$ = <code>0x0c</code> = <code>00001100</code>.</p>
+        <p><strong>Encoding conventions.</strong></p>
+        <ul><li>Secret values are single bytes (8 bits, matching $n$). Each is hashed as a 1-byte input, e.g. $H(\texttt{0x3a})$ hashes the byte <code>0x3a</code>.</li><li>The message is hashed as its ASCII bytes, e.g. "PQ" = <code>0x5051</code>.</li><li>Digest bits are read most-significant first and indexed $i = 1, \dots, 8$.</li></ul>
+        <p><strong>Notation.</strong></p>
+        <table><thead><tr><th>Symbol</th><th>Meaning</th></tr></thead><tbody><tr><td>$sk_{i,b}$</td><td>secret value for position $i$, bit $b \in \{0,1\}$</td></tr><tr><td>$pk_{i,b}$</td><td>public value $H(sk_{i,b})$</td></tr><tr><td>$d = d_1 d_2 \dots d_8$</td><td>the 8-bit message digest $H(m)$</td></tr><tr><td>$\sigma_i$</td><td>the $i$-th signature component</td></tr></tbody></table>
+        <h2>Key generation</h2>
+        <p>The signer samples $2n = 16$ random 8-bit secrets and publishes their hashes; the secrets are the private key, the hashes are the public key.</p>
+        <p><strong>Step 1: sample the private key.</strong> For each position $i$ and each bit value $b$, draw a uniformly random $n$-bit string:</p>
+        <p>$$
+sk_{i,b} \xleftarrow{R} \{0,1\}^{8}, \qquad i \in \{1,\dots,8\},\; b \in \{0,1\}
+$$</p>
+        <p>$$
+SK = \begin{pmatrix} sk_{1,0} & sk_{2,0} & \cdots & sk_{8,0} \\ sk_{1,1} & sk_{2,1} & \cdots & sk_{8,1} \end{pmatrix}
+$$</p>
+        <p><strong>Step 2: derive the public key.</strong> Hash every secret:</p>
+        <p>$$
+pk_{i,b} = H(sk_{i,b}) = \mathrm{Keccak256}(sk_{i,b}) \bmod 2^8
+$$</p>
+        <p>$$
+PK = \begin{pmatrix} pk_{1,0} & pk_{2,0} & \cdots & pk_{8,0} \\ pk_{1,1} & pk_{2,1} & \cdots & pk_{8,1} \end{pmatrix}
+$$</p>
+        <p><strong>The concrete key pair.</strong> The secrets below were chosen for this example (in practice they come from a CSPRNG). The "last byte" column is $H(sk)$, the public value.</p>
+        <table><thead><tr><th>$i$</th><th>$b$</th><th>$sk_{i,b}$</th><th>Keccak256($sk_{i,b}$)</th><th>$pk_{i,b}$ (last byte)</th><th>$pk_{i,b}$ (bits)</th></tr></thead><tbody><tr><td>1</td><td>0</td><td><code>0x3a</code></td><td><code>96d280011b274d9410ea6c6fc28e2bb076b01d2fac329c49c4b29a719ec4650c</code></td><td><code>0x0c</code></td><td><code>00001100</code></td></tr><tr><td>1</td><td>1</td><td><code>0x7e</code></td><td><code>a28a3f816fdcab5fa5d9e32081c451a5b738cbc6380020cfae2633e4bd78ded0</code></td><td><code>0xd0</code></td><td><code>11010000</code></td></tr><tr><td>2</td><td>0</td><td><code>0x91</code></td><td><code>42c246a07c1a207f14480f4d3c8c9fe2e8e851cb168eefb997992ac70ba4e0bf</code></td><td><code>0xbf</code></td><td><code>10111111</code></td></tr><tr><td>2</td><td>1</td><td><code>0x13</code></td><td><code>62af204a12d42fdc0d1452abd76e3d611b00a98ccdab368ef149b27224b2f281</code></td><td><code>0x81</code></td><td><code>10000001</code></td></tr><tr><td>3</td><td>0</td><td><code>0x5c</code></td><td><code>731553fa98541ade8b78284229adfe09a819380dee9244baac20dd1e0aa24095</code></td><td><code>0x95</code></td><td><code>10010101</code></td></tr><tr><td>3</td><td>1</td><td><code>0xa9</code></td><td><code>6c2e99637a1486db6c2cdcdab56c017faedb132f9b25b3581728fe138c9c8868</code></td><td><code>0x68</code></td><td><code>01101000</code></td></tr><tr><td>4</td><td>0</td><td><code>0xe7</code></td><td><code>1e591f1c32712482d7eee6a5127936c1a0f4295a996e228af11b42605d5a81bc</code></td><td><code>0xbc</code></td><td><code>10111100</code></td></tr><tr><td>4</td><td>1</td><td><code>0x46</code></td><td><code>e61d9a3d3848fb2cdd9a2ab61e2f21a10ea431275aed628a0557f9dee697c37a</code></td><td><code>0x7a</code></td><td><code>01111010</code></td></tr><tr><td>5</td><td>0</td><td><code>0x08</code></td><td><code>d33e25809fcaa2b6900567812852539da8559dc8b76a7ce3fc5ddd77e8d19a69</code></td><td><code>0x69</code></td><td><code>01101001</code></td></tr><tr><td>5</td><td>1</td><td><code>0xcb</code></td><td><code>6a076a720fa33aaa82d2d04e1769c345d172ef2967ef160f9a899729572b45c5</code></td><td><code>0xc5</code></td><td><code>11000101</code></td></tr><tr><td>6</td><td>0</td><td><code>0xb4</code></td><td><code>d98227c7cf5fb8eab709662bbef7b515ab1c1fb48ca0964c893febe2b5c97bd4</code></td><td><code>0xd4</code></td><td><code>11010100</code></td></tr><tr><td>6</td><td>1</td><td><code>0x2d</code></td><td><code>d3b8281179950f98149eefdb158d0e1acb56f56e8e343aa9fefafa7e36959561</code></td><td><code>0x61</code></td><td><code>01100001</code></td></tr><tr><td>7</td><td>0</td><td><code>0x6f</code></td><td><code>53a63b3ee437e1aa804722ac8f2f57053ac47e1bb887f095340cf5990e7faad3</code></td><td><code>0xd3</code></td><td><code>11010011</code></td></tr><tr><td>7</td><td>1</td><td><code>0xf0</code></td><td><code>e1a2e60e5ec02ee00476530d8c06cb0cf5ef1a20c00c583b81a2a1d1cec2f558</code></td><td><code>0x58</code></td><td><code>01011000</code></td></tr><tr><td>8</td><td>0</td><td><code>0xd2</code></td><td><code>9ad263ae43881ba28ed7ce1c8d76614d2b21b3756573ad348964cdde6b3ae6df</code></td><td><code>0xdf</code></td><td><code>11011111</code></td></tr><tr><td>8</td><td>1</td><td><code>0x85</code></td><td><code>22bd73c565cfab984c8a998ab033d7fbb605bb3d22a5a732051025dc68a5596d</code></td><td><code>0x6d</code></td><td><code>01101101</code></td></tr></tbody></table>
+        <p>Written as matrices (row 1 = bit 0, row 2 = bit 1):</p>
+        <p>$$
+SK = \begin{pmatrix} \texttt{3a} & \texttt{91} & \texttt{5c} & \texttt{e7} & \texttt{08} & \texttt{b4} & \texttt{6f} & \texttt{d2} \\ \texttt{7e} & \texttt{13} & \texttt{a9} & \texttt{46} & \texttt{cb} & \texttt{2d} & \texttt{f0} & \texttt{85} \end{pmatrix}
+$$</p>
+        <p>$$
+PK = \begin{pmatrix} \texttt{0c} & \texttt{bf} & \texttt{95} & \texttt{bc} & \texttt{69} & \texttt{d4} & \texttt{d3} & \texttt{df} \\ \texttt{d0} & \texttt{81} & \texttt{68} & \texttt{7a} & \texttt{c5} & \texttt{61} & \texttt{58} & \texttt{6d} \end{pmatrix}
+$$</p>
+        <p>$SK$ is kept secret; $PK$ is published. Size: $2n \times n = 16 \times 8 = 128$ bits each.</p>
+        <h2>Signing the message m = "PQ"</h2>
+        <p>The signature on "PQ" is (<code>0x7e</code>, <code>0x13</code>, <code>0x5c</code>, <code>0xe7</code>, <code>0xcb</code>, <code>0xb4</code>, <code>0x6f</code>, <code>0x85</code>): for each digest bit, reveal the secret from the matching slot.</p>
+        <p><strong>Step 1: hash the message.</strong></p>
+        <p>$$
+\mathrm{Keccak256}(\texttt{0x5051}) = \texttt{0c088ee3e597b050\ldots 631edcba49c970c9}
+$$</p>
+        <p>(full value: <code>0c088ee3e597b05023b0a84f6e0823b558a1511cf0624f02631edcba49c970c9</code>)</p>
+        <p>$$
+d = H(m) = \texttt{0xc9} = 1100\,1001_2
+$$</p>
+        <p><strong>Step 2: split the digest into bits</strong> (most significant first):</p>
+        <table><thead><tr><th>$i$</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead><tbody><tr><td>$d_i$</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr></tbody></table>
+        <p><strong>Step 3: reveal one secret per position.</strong> The rule is</p>
+        <p>$$
+\sigma_i = sk_{i,\,d_i}, \qquad i = 1,\dots,8
+$$</p>
+        <p>$$
+\sigma = \mathrm{Sign}(SK, m) = (\sigma_1, \sigma_2, \dots, \sigma_8)
+$$</p>
+        <p>Applied to $d = 11001001$:</p>
+        <table><thead><tr><th>$i$</th><th>$d_i$</th><th>Selected secret</th><th>$\sigma_i$</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>$sk_{1,1}$</td><td><code>0x7e</code></td></tr><tr><td>2</td><td>1</td><td>$sk_{2,1}$</td><td><code>0x13</code></td></tr><tr><td>3</td><td>0</td><td>$sk_{3,0}$</td><td><code>0x5c</code></td></tr><tr><td>4</td><td>0</td><td>$sk_{4,0}$</td><td><code>0xe7</code></td></tr><tr><td>5</td><td>1</td><td>$sk_{5,1}$</td><td><code>0xcb</code></td></tr><tr><td>6</td><td>0</td><td>$sk_{6,0}$</td><td><code>0xb4</code></td></tr><tr><td>7</td><td>0</td><td>$sk_{7,0}$</td><td><code>0x6f</code></td></tr><tr><td>8</td><td>1</td><td>$sk_{8,1}$</td><td><code>0x85</code></td></tr></tbody></table>
+        <p>$$
+\sigma = (\texttt{7e}, \texttt{13}, \texttt{5c}, \texttt{e7}, \texttt{cb}, \texttt{b4}, \texttt{6f}, \texttt{85})
+$$</p>
+        <p>The signer publishes $(m, \sigma)$. Half of $SK$ is now public; the other half (the unselected slots) stays secret. That exposure is why the key must never sign again: a second signature on a different digest reveals more secrets, and the mix of the two lets an attacker sign new digests. <a href="/notes/cryptography-zkp/hash-based-signature-schemes/">Hash-Based Signature Schemes</a> walks through that attack.</p>
+        <h2>Verification</h2>
+        <p>The verifier accepts: all 8 hashed signature components match the public key in the slots the digest selects.</p>
+        <p><strong>Inputs:</strong> $PK$, the message $m$ = "PQ", the signature $\sigma$. The verifier never sees $SK$.</p>
+        <p><strong>Step 1: recompute the digest.</strong> The verifier hashes $m$ independently: $d = H(\text{"PQ"}) = \texttt{0xc9} = 11001001$.</p>
+        <p><strong>Step 2: check every position.</strong></p>
+        <p>$$
+\mathrm{Verify}(PK, m, \sigma) = \begin{cases} 1 & \text{if } H(\sigma_i) = pk_{i,\,d_i} \;\; \forall\, i \in \{1,\dots,8\} \\ 0 & \text{otherwise} \end{cases}
+$$</p>
+        <table><thead><tr><th>$i$</th><th>$d_i$</th><th>$\sigma_i$</th><th>$H(\sigma_i)$</th><th>$pk_{i,d_i}$</th><th>Match</th></tr></thead><tbody><tr><td>1</td><td>1</td><td><code>0x7e</code></td><td><code>0xd0</code></td><td>$pk_{1,1}$ = <code>0xd0</code></td><td>✓</td></tr><tr><td>2</td><td>1</td><td><code>0x13</code></td><td><code>0x81</code></td><td>$pk_{2,1}$ = <code>0x81</code></td><td>✓</td></tr><tr><td>3</td><td>0</td><td><code>0x5c</code></td><td><code>0x95</code></td><td>$pk_{3,0}$ = <code>0x95</code></td><td>✓</td></tr><tr><td>4</td><td>0</td><td><code>0xe7</code></td><td><code>0xbc</code></td><td>$pk_{4,0}$ = <code>0xbc</code></td><td>✓</td></tr><tr><td>5</td><td>1</td><td><code>0xcb</code></td><td><code>0xc5</code></td><td>$pk_{5,1}$ = <code>0xc5</code></td><td>✓</td></tr><tr><td>6</td><td>0</td><td><code>0xb4</code></td><td><code>0xd4</code></td><td>$pk_{6,0}$ = <code>0xd4</code></td><td>✓</td></tr><tr><td>7</td><td>0</td><td><code>0x6f</code></td><td><code>0xd3</code></td><td>$pk_{7,0}$ = <code>0xd3</code></td><td>✓</td></tr><tr><td>8</td><td>1</td><td><code>0x85</code></td><td><code>0x6d</code></td><td>$pk_{8,1}$ = <code>0x6d</code></td><td>✓</td></tr></tbody></table>
+        <p>$$
+\mathrm{Verify}(PK, \text{"PQ"}, \sigma) = 1 \quad \text{(accept)}
+$$</p>
+        <p><strong>Why this is sound.</strong> Producing a valid $\sigma_i$ for a slot whose secret was never revealed means finding a preimage of $pk_{i,b}$ under $H$. Security therefore rests only on preimage resistance of $H$ (plus collision resistance for the message hash). No number-theoretic assumption is used, which is why Lamport is post-quantum: Grover's algorithm only speeds preimage search from $2^n$ to about $2^{n/2}$.</p>
+        <p>With $n = 8$ this example is of course trivially breakable: there are only 256 possible inputs, so anyone can invert $H$ by trying them all. Real deployments use $n = 256$.</p>
+      </div>
+      <!-- RELATED:START -->
+      <aside class="related" aria-label="Related reading">
+        <span class="section-label">// RELATED READING</span>
+        <ul class="related-list">
+          <li><a href="/notes/cryptography-zkp/hash-based-signature-schemes/">Hash-Based Signatures: Lamport, LMS, HSS, SPHINCS+</a><span>Study notes on hash-based signatures: Lamport OTS, Winternitz chains, LM-OTS and LMS from RFC 8554, HSS, HORS/HORST few-time signatures and SPHINCS+.</span></li>
+          <li><a href="/notes/cryptography-zkp/rapidly-verifiable-xmss/">Rapidly Verifiable XMSS Signatures</a><span>How XMSS and WOTS+ work, and how a counter search at signing time makes hash-based signatures verify up to 1.44× faster on embedded devices.</span></li>
+          <li><a href="/notes/cryptography-zkp/computational-proof-systems/">Computational Proof Systems</a><span>A study book on zero-knowledge proofs: circuits, R1CS and QAP, polynomial commitments, sum-check, GKR, Groth16, PLONK and lookups, with Rust code.</span></li>
+        </ul>
+      </aside>
+      <!-- RELATED:END -->
+
+      <a class="back-link" href="/notes/cryptography-zkp/" style="margin-top: var(--space-lg);">← Back to Cryptography &amp; ZKP notes</a>
+    </article>
+  </main>
+
+  <div id="site-footer"></div>
+  <script type="module">
+    import { mountLayout } from '/assets/js/layout.js';
+    mountLayout();
+  </script>
+  <!-- KaTeX auto-render: typeset math in the note body after load -->
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      if (typeof renderMathInElement === 'undefined') return;
+      renderMathInElement(document.querySelector('.post-body'), {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '\\[', right: '\\]', display: true },
+          { left: '$', right: '$', display: false },
+          { left: '\\(', right: '\\)', display: false }
+        ],
+        ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+        throwOnError: false
+      });
+    });
+  </script>
+</body>
+</html>

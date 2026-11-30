@@ -266,5 +266,9 @@
   "/notes/cryptography-zkp/hash-based-signature-schemes/": {
     "title": "Hash-Based Signatures: Lamport, LMS, HSS, SPHINCS+",
     "description": "Study notes on hash-based signatures: Lamport OTS, Winternitz chains, LM-OTS and LMS from RFC 8554, HSS, HORS/HORST few-time signatures and SPHINCS+."
+  },
+  "/notes/cryptography-zkp/lamport-ots-worked-example/": {
+    "title": "Lamport One-Time Signatures: A Worked Example",
+    "description": "Lamport's one-time signature run by hand with n = 8 and real Keccak-256 hashes: key generation, signing the message \"PQ\", and verification."
   }
 }

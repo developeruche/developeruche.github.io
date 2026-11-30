@@ -17,6 +17,22 @@
     "thumbnail": null
   },
   {
+    "title": "Lamport One-Time Signatures: A Worked Example",
+    "slug": "lamport-ots-worked-example",
+    "category": "cryptography-zkp",
+    "date": "2026-11-30",
+    "excerpt": "Lamport's one-time signature run end to end with n = 8 and real Keccak-256 hashes, so every key, signature and verification check can be done by hand.",
+    "tags": [
+      "Post-Quantum Cryptography",
+      "Hash-Based Signatures",
+      "Lamport",
+      "Digital Signatures"
+    ],
+    "link": "/notes/cryptography-zkp/lamport-ots-worked-example/",
+    "highlight": true,
+    "thumbnail": null
+  },
+  {
     "title": "Computational Proof Systems",
     "slug": "computational-proof-systems",
     "category": "cryptography-zkp",

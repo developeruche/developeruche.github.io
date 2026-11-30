@@ -50,6 +50,8 @@ Take $n = 3$ so the digest has three bits, and say $H(M) = 101$.
 
 Half of the secrets are now public. If the same key signs a second message with digest $011$, the attacker also learns $x_{0,0}$ and $x_{1,1}$, which already lets them sign the digests $001$ and $111$. That is why a Lamport key must be used **only once**.
 
+For a full run with real Keccak-256 values, see [Lamport One-Time Signatures: A Worked Example](/notes/cryptography-zkp/lamport-ots-worked-example/).
+
 ### Security
 
 A one-time signature scheme is secure if it is **existentially unforgeable** by a computationally bounded adversary who may obtain the signature of **one** message of their choice. Lamport meets this as long as $H$ is preimage resistant (for the revealed and unrevealed secrets) and the message hash is collision resistant.
