@@ -37,6 +37,10 @@ function renderHeader(active) {
       </a>
       <nav class="nav-links" id="nav-links" aria-label="Sections">${links}</nav>
       <div class="nav-right">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
         <a class="btn-primary" href="mailto:${EMAIL}">Contact <span aria-hidden="true">→</span></a>
         <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">≡</button>
       </div>
@@ -81,12 +85,47 @@ function renderFooter() {
   </footer>`;
 }
 
+// ── Theme toggle ──────────────────────────────────────────────────────────
+// The page follows the OS theme until the visitor clicks the toggle. A click
+// flips the theme; if that lands back on the OS theme the saved choice is
+// cleared, so the site goes back to following the OS. theme.js re-applies a
+// saved choice in <head> before first paint.
+const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+const currentTheme = () =>
+  document.documentElement.getAttribute('data-theme') || (systemDark.matches ? 'dark' : 'light');
+
+function setupThemeToggle() {
+  const btn = document.querySelector('.theme-toggle');
+  if (!btn) return;
+  const sync = () => {
+    const next = currentTheme() === 'dark' ? 'light' : 'dark';
+    btn.setAttribute('aria-label', `Switch to ${next} theme`);
+    btn.title = `Switch to ${next} theme`;
+  };
+  btn.addEventListener('click', () => {
+    const next = currentTheme() === 'dark' ? 'light' : 'dark';
+    const system = systemDark.matches ? 'dark' : 'light';
+    const root = document.documentElement;
+    try {
+      if (next === system) { root.removeAttribute('data-theme'); localStorage.removeItem('theme'); }
+      else { root.setAttribute('data-theme', next); localStorage.setItem('theme', next); }
+    } catch {
+      root.setAttribute('data-theme', next);
+    }
+    sync();
+  });
+  systemDark.addEventListener('change', sync);
+  sync();
+}
+
 export function mountLayout() {
   const active = document.body.dataset.page || '';
   const headerHost = document.getElementById('site-header');
   const footerHost = document.getElementById('site-footer');
   if (headerHost) headerHost.innerHTML = renderHeader(active);
   if (footerHost) footerHost.innerHTML = renderFooter();
+
+  setupThemeToggle();
 
   // Mobile menu toggle
   const toggle = document.querySelector('.nav-toggle');

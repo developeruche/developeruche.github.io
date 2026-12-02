@@ -114,6 +114,31 @@ body::before {
   height: 2px; background: var(--color-accent);
 }
 .nav-right { display: flex; align-items: center; gap: var(--space-sm); }
+/* Light/dark toggle: shows the moon in light mode, the sun in dark mode. */
+.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; padding: 0; cursor: pointer;
+  background: var(--color-surface); color: var(--color-text);
+  border: var(--border-1) solid var(--color-border); border-radius: var(--radius-full);
+  transition: border-color var(--motion-fast), color var(--motion-fast);
+}
+.theme-toggle:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.theme-toggle svg {
+  width: 17px; height: 17px; fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: block; }
+  :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
+}
+/* Content images were drawn on light paper; take the glare off in dark mode. */
+:root[data-theme="dark"] :is(.post-body, .card-media, .list-item-thumb) img { filter: brightness(0.88); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) :is(.post-body, .card-media, .list-item-thumb) img { filter: brightness(0.88); }
+}
 .nav-toggle {
   display: none;
   background: none; border: none; cursor: pointer;
@@ -593,6 +618,10 @@ body::before {
 /* ── Mobile nav ────────────────────────────────────────────────────────── */
 @media (max-width: 767px) {
   .nav-toggle { display: inline-flex; }
+  /* Room for the theme toggle beside Contact and the menu button. */
+  .nav { padding: var(--space-sm); }
+  .nav-right { gap: var(--space-xs); }
+  .theme-toggle { width: 32px; height: 32px; }
   .nav-links {
     display: none;
     position: absolute; top: 100%; left: 0; right: 0;

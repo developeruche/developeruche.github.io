@@ -10,13 +10,14 @@
    --color-<role>         semantic     (points at a primitive; use THIS in UI)
    --space-*, --radius-*, --shadow-*, --font-*, --text-*, --motion-*
 
-   This file is LIGHT-MODE (off-white / navy / black). The original glow-on-
-   black scheme is preserved as an optional [data-theme="dark"] block at the
-   bottom. Component CSS is unchanged — only color/gradient/shadow tokens moved,
-   so the structural system (mono type, pills, dashed dividers) is untouched.
+   The :root block is LIGHT mode (off-white / navy / black). The "dark paper"
+   theme at the bottom overrides only color tokens; it follows the OS setting
+   unless the header toggle has set data-theme on <html>.
    ============================================================================ */
 
 :root {
+  color-scheme: light;
+
   /* ── COLOR · PRIMITIVES ─────────────────────────────────────────────────
      Light-mode palette: off-white paper, a navy "ink" scale, and black.
      Navy steps are stepped by lightness so neutrals stay on-hue. */
@@ -40,6 +41,7 @@
   --color-accent:      var(--color-navy-700);        /* links-hover, labels  */
   --color-accent-hover:var(--color-navy-900);        /* deepened accent      */
   --color-on-accent:   var(--color-offwhite);        /* text on navy fills   */
+  --color-danger:      #9B1C1C;                      /* error messages       */
 
   /* Aliases for the two UNDEFINED vars the source SVGs reference.
      The original site left these undefined (silent failure); we map them
@@ -172,20 +174,79 @@
 }
 
 /* ============================================================================
-   OPTIONAL DARK THEME — ALT, NOT THE DEFAULT.
-   This light system replaced the original glow-on-black look. If you want a
-   dark variant, attach this to [data-theme="dark"] on <html>. Starting point;
-   tune to taste.
-   ----------------------------------------------------------------------------
-   [data-theme="dark"] {
-     --color-bg:           #0B1A2E;   // very dark navy ground
-     --color-surface:      #14294A;   // raised navy panel
-     --color-border:       #27395A;
-     --color-text:         #F4F2EC;   // off-white ink
-     --color-text-muted:   #9AA6BC;
-     --color-accent:       #C9D0DB;   // light navy-gray accent
-     --color-accent-hover: #FFFFFF;
-     --color-on-accent:    #0B1A2E;
-     --gradient-mono:      linear-gradient(90deg, #F4F2EC, #9AA6BC);
-   }
+   DARK THEME — "DARK PAPER"
+   Warm charcoal paper with cream ink and a muted slate-blue accent: the same
+   terminal/blueprint system, read by lamplight. Only color tokens change.
+
+   Selection: follows the OS (prefers-color-scheme) unless the visitor has
+   picked a theme with the header toggle, which sets data-theme on <html>
+   (see assets/js/theme.js). The block is repeated because CSS can't share
+   one declaration list between a media query and an attribute selector —
+   keep the two copies identical.
    ============================================================================ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    /* Primitives: warm charcoal "paper", cream ink, and a muted, dusty slate blue
+       standing in for navy (navy itself is unreadable on a dark ground). */
+    --color-paper-dark:        #1B1915; /* dark paper — page background      */
+    --color-paper-dark-raised: #23211C; /* lifted dark paper — cards         */
+    --color-cream-100:         #ECE5D5; /* cream ink — headings, strong text */
+    --color-cream-400:         #A69E8D; /* faded ink — body copy, captions   */
+    --color-umber-600:         #3B372F; /* pencil line — borders, dividers   */
+    --color-blueprint-300:     #8E9BAF; /* dusty slate blue — THE accent     */
+
+    --color-bg:           var(--color-paper-dark);
+    --color-surface:      var(--color-paper-dark-raised);
+    --color-border:       var(--color-umber-600);
+    --color-text:         var(--color-cream-100);
+    --color-text-muted:   var(--color-cream-400);
+    --color-accent:       var(--color-blueprint-300);
+    --color-accent-hover: #B4BDCA;
+    --color-on-accent:    var(--color-paper-dark);
+    --color-danger:       #F0A39B;
+
+    --color-accent-a20:  rgba(142, 155, 175, 0.20);
+    --color-accent-a30:  rgba(142, 155, 175, 0.30);
+    --color-accent-a40:  rgba(142, 155, 175, 0.40);
+    --color-accent-a50:  rgba(142, 155, 175, 0.50);
+    --color-accent-a60:  rgba(142, 155, 175, 0.60);
+    --color-white-a05:   rgba(236, 229, 213, 0.06);
+    --color-scrim-80:    rgba(0, 0, 0, 0.45);
+
+    --gradient-mono:     linear-gradient(90deg, #8E9BAF, #7B879A);
+    --gradient-header:   linear-gradient(180deg, rgba(27, 25, 21, 0.92) 0%, transparent 100%);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  /* Primitives: warm charcoal "paper", cream ink, and a muted, dusty slate blue
+     standing in for navy (navy itself is unreadable on a dark ground). */
+  --color-paper-dark:        #1B1915; /* dark paper — page background      */
+  --color-paper-dark-raised: #23211C; /* lifted dark paper — cards         */
+  --color-cream-100:         #ECE5D5; /* cream ink — headings, strong text */
+  --color-cream-400:         #A69E8D; /* faded ink — body copy, captions   */
+  --color-umber-600:         #3B372F; /* pencil line — borders, dividers   */
+  --color-blueprint-300:     #8E9BAF; /* dusty slate blue — THE accent     */
+
+  --color-bg:           var(--color-paper-dark);
+  --color-surface:      var(--color-paper-dark-raised);
+  --color-border:       var(--color-umber-600);
+  --color-text:         var(--color-cream-100);
+  --color-text-muted:   var(--color-cream-400);
+  --color-accent:       var(--color-blueprint-300);
+  --color-accent-hover: #B4BDCA;
+  --color-on-accent:    var(--color-paper-dark);
+  --color-danger:       #F0A39B;
+
+  --color-accent-a20:  rgba(142, 155, 175, 0.20);
+  --color-accent-a30:  rgba(142, 155, 175, 0.30);
+  --color-accent-a40:  rgba(142, 155, 175, 0.40);
+  --color-accent-a50:  rgba(142, 155, 175, 0.50);
+  --color-accent-a60:  rgba(142, 155, 175, 0.60);
+  --color-white-a05:   rgba(236, 229, 213, 0.06);
+  --color-scrim-80:    rgba(0, 0, 0, 0.45);
+
+  --gradient-mono:     linear-gradient(90deg, #8E9BAF, #7B879A);
+  --gradient-header:   linear-gradient(180deg, rgba(27, 25, 21, 0.92) 0%, transparent 100%);
+}

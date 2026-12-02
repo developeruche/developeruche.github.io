@@ -9,6 +9,7 @@
   <link rel="icon" href="/assets/favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <script src="/assets/js/theme.js"></script>
   <link rel="stylesheet" href="/assets/css/tokens.css" />
   <link rel="stylesheet" href="/assets/css/site.css" />
   <style>
@@ -18,7 +19,7 @@
     .unlock input[type="password"]:focus { outline: 2px solid var(--color-accent); outline-offset: 1px; }
     .unlock-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); margin-top: var(--space-md); flex-wrap: wrap; }
     .unlock label.remember { font-size: var(--text-sm); color: var(--color-text-muted); display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
-    .unlock-error { color: #9B1C1C; font-size: var(--text-sm); margin-top: var(--space-sm); min-height: 1.4em; text-transform: none; }
+    .unlock-error { color: var(--color-danger); font-size: var(--text-sm); margin-top: var(--space-sm); min-height: 1.4em; text-transform: none; }
     .lock-actions { margin-top: var(--space-lg); }
     .lock-actions button { background: none; border: 0; padding: 0; font: inherit; color: var(--color-text-muted); cursor: pointer; text-decoration: underline; }
     .post-body input[type="checkbox"] { margin-right: 6px; vertical-align: -1px; }
