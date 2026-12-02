@@ -276,6 +276,16 @@ body::before {
 @media (min-width: 768px) {
   .list-item-thumb { width: 200px; height: 200px; }
 }
+/* Home page blog rows: full section width, and a 16:9 thumbnail so the
+   text-heavy covers aren't cropped to a square. */
+.blog-list--home { max-width: none; }
+/* Phones: cover on top, text full width below. */
+.blog-list--home .list-item { flex-direction: column-reverse; align-items: stretch; }
+.blog-list--home .list-item-thumb { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+@media (min-width: 768px) {
+  .blog-list--home .list-item { flex-direction: row; align-items: flex-start; }
+  .blog-list--home .list-item-thumb { width: 320px; height: 180px; aspect-ratio: auto; }
+}
 
 /* ── Universal card ────────────────────────────────────────────────────── */
 .info-card.card {

@@ -1,5 +1,5 @@
 import { mountLayout } from './layout.js';
-import { fetchJSON, highlights, card, el, observeReveals, stateMessage } from './data.js';
+import { fetchJSON, highlights, card, listItem, el, observeReveals, stateMessage } from './data.js';
 
 mountLayout();
 
@@ -22,7 +22,8 @@ async function renderHighlights(host, path, opts = {}) {
 
 // Card builders per dataset
 const pubCard = (p) => card({ title: p.title, tags: p.tags, body: p.abstract, links: p.links, featured: true, noMedia: true });
-const blogCard = (b) => card({ title: b.title, tags: b.tags, href: b.link, thumbnail: b.thumbnail });
+// Blogs render as full-width rows (same component as /blog), not grid cards.
+const blogRow = (b) => listItem({ title: b.title, excerpt: b.excerpt, tags: b.tags, href: b.link, thumbnail: b.thumbnail });
 const projCard = (p) => card({ title: p.name, tags: p.tags, body: p.description, links: p.links, noMedia: true });
 const noteCard = (n) => card({
   title: n.title, tags: n.tags, body: n.excerpt, featured: true, noMedia: true,
@@ -50,7 +51,7 @@ async function renderCompanies(host) {
 }
 
 renderHighlights(document.getElementById('pub-grid'), 'data/publications.json', { cardFn: pubCard });
-renderHighlights(document.getElementById('blog-grid'), 'data/blog.json', { cardFn: blogCard, count: 6 });
+renderHighlights(document.getElementById('blog-grid'), 'data/blog.json', { cardFn: blogRow, count: 6 });
 renderHighlights(document.getElementById('os-grid'), 'data/os-n-projects.json', { filter: (p) => p.type === 'contribution', cardFn: projCard, count: 6 });
 renderHighlights(document.getElementById('proj-grid'), 'data/os-n-projects.json', { filter: (p) => p.type === 'personal', cardFn: projCard, count: 6 });
 // The home page shows only the 4 most recent notes from these categories;
