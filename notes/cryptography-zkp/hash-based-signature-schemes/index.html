@@ -117,9 +117,9 @@
     <article class="post container">
       <a class="back-link" href="/notes/cryptography-zkp/">← Back to Cryptography &amp; ZKP notes</a>
       <header>
-        <span class="section-label">// STUDY NOTE · CRYPTOGRAPHY &amp; ZKP</span>
+        <span class="section-label">STUDY NOTE · CRYPTOGRAPHY &amp; ZKP</span>
         <h1 class="post-title">Hash-Based Signature Schemes</h1>
-        <p class="post-meta">// <span rel="author">Developer Uche</span> · <time datetime="2026-11-30">2026-11-30</time></p>
+        <p class="post-meta"><span rel="author">Developer Uche</span> · <time datetime="2026-11-30">2026-11-30</time></p>
         <div class="meta-tags" style="margin-top: var(--space-sm);">
           <span>Post-Quantum Cryptography</span>
           <span>Hash-Based Signatures</span>
@@ -180,7 +180,7 @@ $$</p>
         <p><strong>Parameters.</strong> $n$ is the hash output length in bits, $w$ is the Winternitz width, $u = \lceil n/w \rceil$ is the number of message blocks, and $\ell$ is $u$ plus the number of checksum blocks.</p>
         <table><thead><tr><th>Constant</th><th>Name in RFC 8554</th><th>Used for</th></tr></thead><tbody><tr><td><code>0x8080</code></td><td><code>D_PBLC</code></td><td>hashing the chain ends into the public key</td></tr><tr><td><code>0x8181</code></td><td><code>D_MESG</code></td><td>hashing the message</td></tr><tr><td><code>0x8282</code></td><td><code>D_LEAF</code></td><td>LMS leaf nodes</td></tr><tr><td><code>0x8383</code></td><td><code>D_INTR</code></td><td>LMS internal nodes</td></tr></tbody></table>
         <h3>Key generation</h3>
-        <pre><code>for i = 0 to ℓ-1:
+        <pre><code class="language-text">for i = 0 to ℓ-1:
     select x_i ∈_R {0,1}^n
     tmp ← x_i
     for j = 0 to 2^w - 2:
@@ -195,7 +195,7 @@ public key:  (I, q, K)</code></pre>
         <h3>Signature generation</h3>
         <p>To sign $M \in \{0,1\}^*$, Alice:</p>
         <ol><li>Selects a randomizer $C \in_R \{0,1\}^n$.</li><li>Computes $h = H(I, q, \texttt{0x8181}, C, M)$ and splits it into $w$-bit blocks $(h_0, \dots, h_{u-1})$.</li><li>Computes the checksum $\mathrm{csum}(h) = \sum_{i=0}^{u-1} (2^w - 1 - h_i)$ and appends its $w$-bit blocks $(h_u, \dots, h_{\ell-1})$.</li><li>Walks each chain $h_i$ steps from the secret:</li></ol>
-        <pre><code>for i = 0 to ℓ-1:
+        <pre><code class="language-text">for i = 0 to ℓ-1:
     tmp ← x_i
     for j = 0 to h_i - 1:
         tmp ← H(I, q, i, j, tmp)
@@ -204,7 +204,7 @@ public key:  (I, q, K)</code></pre>
         <h3>Verification</h3>
         <p>Given $(C, s_0, \dots, s_{\ell-1})$ on $M$, Bob:</p>
         <ol><li>Computes $h = H(I, q, \texttt{0x8181}, C, M)$ and its blocks $(h_0, \dots, h_{u-1})$.</li><li>Computes $\mathrm{csum}(h)$ and its blocks $(h_u, \dots, h_{\ell-1})$.</li><li>Finishes each chain from where the signature left off:</li></ol>
-        <pre><code>for i = 0 to ℓ-1:
+        <pre><code class="language-text">for i = 0 to ℓ-1:
     tmp ← s_i
     for j = h_i to 2^w - 2:
         tmp ← H(I, q, i, j, tmp)
@@ -278,7 +278,7 @@ $$</p>
       </div>
       <!-- RELATED:START -->
       <aside class="related" aria-label="Related reading">
-        <span class="section-label">// RELATED READING</span>
+        <span class="section-label">RELATED READING</span>
         <ul class="related-list">
           <li><a href="/notes/cryptography-zkp/lamport-ots-worked-example/">Lamport One-Time Signatures: A Worked Example</a><span>Lamport&#x27;s one-time signature run by hand with n = 8 and real Keccak-256 hashes: key generation, signing the message &quot;PQ&quot;, and verification.</span></li>
           <li><a href="/notes/cryptography-zkp/rapidly-verifiable-xmss/">Rapidly Verifiable XMSS Signatures</a><span>How XMSS and WOTS+ work, and how a counter search at signing time makes hash-based signatures verify up to 1.44× faster on embedded devices.</span></li>

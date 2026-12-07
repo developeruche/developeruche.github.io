@@ -12,10 +12,10 @@ mountLayout();
 
   let items;
   try {
-    stateMessage(grid, 'loading', '// Loading…');
+    stateMessage(grid, 'loading', 'Loading…');
     items = await fetchJSON('data/blog.json');
   } catch (e) {
-    stateMessage(grid, 'error', `// Failed to load. ${e.message}`);
+    stateMessage(grid, 'error', `Failed to load. ${e.message}`);
     return;
   }
 
@@ -27,7 +27,7 @@ mountLayout();
     writeTagsToURL(selected);
     const filtered = filterItems(items, selected, bar.categories);
     grid.innerHTML = '';
-    if (!filtered.length) { stateMessage(grid, 'empty', '// No posts match these tags.'); }
+    if (!filtered.length) { stateMessage(grid, 'empty', 'No posts match these tags.'); }
     filtered.forEach((b) => {
       const row = listItem({ title: b.title, excerpt: b.excerpt, tags: b.tags, href: b.link, thumbnail: b.thumbnail });
       row.classList.add('slide-up');

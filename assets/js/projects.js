@@ -17,10 +17,10 @@ const projCard = (p) => card({ title: p.name, tags: p.tags, body: p.description,
 
   let items;
   try {
-    stateMessage(osGrid, 'loading', '// Loading…');
+    stateMessage(osGrid, 'loading', 'Loading…');
     items = await fetchJSON('data/os-n-projects.json');
   } catch (e) {
-    stateMessage(osGrid, 'error', `// Failed to load. ${e.message}`);
+    stateMessage(osGrid, 'error', `Failed to load. ${e.message}`);
     return;
   }
 
@@ -40,7 +40,7 @@ const projCard = (p) => card({ title: p.name, tags: p.tags, body: p.description,
     personalSection.hidden = personal.length === 0;
 
     bar.setCount(filtered.length, items.length);
-    if (!filtered.length) stateMessage(osGrid, 'empty', '// No projects match these tags.');
+    if (!filtered.length) stateMessage(osGrid, 'empty', 'No projects match these tags.');
     observeReveals();
   }
 

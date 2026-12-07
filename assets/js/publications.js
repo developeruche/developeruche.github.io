@@ -14,10 +14,10 @@ const pubCard = (p) => card({ title: p.title, tags: p.tags, body: p.abstract, li
 
   let items;
   try {
-    stateMessage(grid, 'loading', '// Loading…');
+    stateMessage(grid, 'loading', 'Loading…');
     items = await fetchJSON('data/publications.json');
   } catch (e) {
-    stateMessage(grid, 'error', `// Failed to load. ${e.message}`);
+    stateMessage(grid, 'error', `Failed to load. ${e.message}`);
     return;
   }
 
@@ -29,7 +29,7 @@ const pubCard = (p) => card({ title: p.title, tags: p.tags, body: p.abstract, li
     writeTagsToURL(selected);
     const filtered = filterItems(items, selected);
     grid.innerHTML = '';
-    if (!filtered.length) { stateMessage(grid, 'empty', '// No publications match these tags.'); }
+    if (!filtered.length) { stateMessage(grid, 'empty', 'No publications match these tags.'); }
     filtered.forEach((p) => {
       const c = pubCard(p);
       c.classList.add('slide-up');

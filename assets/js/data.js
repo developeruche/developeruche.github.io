@@ -291,17 +291,12 @@ export function listItem(opts) {
     el('h3', { class: 'list-item-title', text: opts.title }),
     opts.excerpt ? el('p', { class: 'list-item-excerpt', text: opts.excerpt }) : null,
     metaTags(opts.tags),
-    el('div', { class: 'list-item-meta' }, [
-      el('span', { text: 'Developer Uche' }),
-      el('span', { 'aria-hidden': 'true', text: '·' }),
-      el('span', { class: 'list-item-cta' }, ['Read', el('span', { 'aria-hidden': 'true', text: ' →' })]),
-    ]),
   ]);
   const thumb = el('div', { class: 'list-item-thumb' }, [imageSlot(opts.thumbnail, opts.title)]);
-  // Root-relative hrefs are our own pages (notes), so they open in place;
-  // only outbound rows (blog posts pointing at their original host) get a tab.
+  // Our own pages (e.g. "blog/<slug>/" or "/notes/...") open in place; only
+  // absolute http(s) links to other sites open a new tab.
   const attrs = { class: 'list-item', href: opts.href };
-  if (!opts.href || !opts.href.startsWith('/')) {
+  if (opts.href && /^https?:\/\//.test(opts.href)) {
     attrs.target = '_blank';
     attrs.rel = 'noopener noreferrer';
   }
@@ -382,7 +377,7 @@ export function createFilterBar(items, onChange, categories) {
   return {
     mount: bar,
     categories: derived, // null in raw-tag mode; pass to filterItems in category mode
-    setCount: (n, total) => { count.textContent = `// ${n}/${total}`; },
+    setCount: (n, total) => { count.textContent = n === total ? `${total} total` : `${n} of ${total}`; },
     getSelected: () => [...selected],
     setSelected: (keys) => { selected = new Set(keys); render(); },
   };

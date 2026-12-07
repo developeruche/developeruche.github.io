@@ -5,19 +5,55 @@ mountLayout();
 
 // Render a highlight section grid into a host element.
 async function renderHighlights(host, path, opts = {}) {
-  const { filter, sort, hrefField, cardFn, count = 4 } = opts;
+  const { filter, sort, cardFn, count = 4, countKey, countUnfiltered } = opts;
   try {
-    stateMessage(host, 'loading', '// Loading…');
+    stateMessage(host, 'loading', 'Loading…');
     let items = await fetchJSON(path);
+    const all = items.length;
     if (filter) items = items.filter(filter);
     if (sort) items = [...items].sort(sort);
     const picks = highlights(items, count);
+    if (countKey) setCount(countKey, countUnfiltered ? all : items.length, picks.length);
     host.innerHTML = '';
-    if (!picks.length) { stateMessage(host, 'empty', '// Nothing here yet.'); return; }
+    if (!picks.length) { stateMessage(host, 'empty', 'Nothing here yet.'); return; }
     picks.forEach((item) => host.appendChild(cardFn(item)));
   } catch (e) {
-    stateMessage(host, 'error', `// Failed to load. ${e.message}`);
+    stateMessage(host, 'error', `Failed to load. ${e.message}`);
   }
+}
+
+// The "See all" link in each section head states the real total when the
+// section shows only part of the list ("All 31 posts →").
+function setCount(key, total, shown) {
+  const link = document.querySelector(`[data-count-for="${key}"]`);
+  if (!link || total <= shown) return;
+  link.firstChild.textContent = `All ${total} ${link.dataset.noun} `;
+}
+
+const fmtDate = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', {
+  day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+});
+
+// Hero "Latest": the newest dated notes and papers. Blog posts are left out
+// because most carry their migration date, not their real publication date.
+async function renderLatest(host, n = 4) {
+  if (!host) return;
+  try {
+    const [notes, pubs] = await Promise.all([
+      fetchJSON('data/notes.json'), fetchJSON('data/publications.json'),
+    ]);
+    const items = [
+      ...notes.filter((x) => x.date && x.link).map((x) => ({ date: x.date, type: 'Note', title: x.title, href: x.link })),
+      ...pubs.filter((x) => x.date).map((x) => ({ date: x.date, type: 'Paper', title: x.title, href: `/publications/${x.slug}/` })),
+    ].sort((a, b) => b.date.localeCompare(a.date)).slice(0, n);
+    host.replaceChildren(...items.map((it) => el('li', {}, [
+      el('a', { href: it.href }, [
+        el('time', { class: 'latest-date', datetime: it.date, text: fmtDate(it.date) }),
+        el('span', { class: 'latest-type', text: it.type }),
+        el('span', { class: 'latest-title', text: it.title }),
+      ]),
+    ])));
+  } catch { host.closest('.latest')?.remove(); }
 }
 
 // Card builders per dataset
@@ -50,10 +86,10 @@ async function renderCompanies(host) {
   } catch { /* non-critical strip */ }
 }
 
-renderHighlights(document.getElementById('pub-grid'), 'data/publications.json', { cardFn: pubCard });
-renderHighlights(document.getElementById('blog-grid'), 'data/blog.json', { cardFn: blogRow, count: 6 });
-renderHighlights(document.getElementById('os-grid'), 'data/os-n-projects.json', { filter: (p) => p.type === 'contribution', cardFn: projCard, count: 6 });
-renderHighlights(document.getElementById('proj-grid'), 'data/os-n-projects.json', { filter: (p) => p.type === 'personal', cardFn: projCard, count: 6 });
+renderHighlights(document.getElementById('pub-grid'), 'data/publications.json', { cardFn: pubCard, countKey: 'pub' });
+renderHighlights(document.getElementById('blog-grid'), 'data/blog.json', { cardFn: blogRow, count: 6, countKey: 'blog' });
+renderHighlights(document.getElementById('os-grid'), 'data/os-n-projects.json', { filter: (p) => p.type === 'contribution', cardFn: projCard, count: 6, countKey: 'os' });
+renderHighlights(document.getElementById('proj-grid'), 'data/os-n-projects.json', { filter: (p) => p.type === 'personal', cardFn: projCard, count: 6, countKey: 'proj' });
 // The home page shows only the 4 most recent notes from these categories;
 // "View all notes" leads to /notes for the rest. AI notes are published under
 // /notes but deliberately kept off the landing page. Undated entries sort last.
@@ -63,7 +99,10 @@ renderHighlights(document.getElementById('notes-grid'), 'data/notes.json', {
   sort: (a, b) => (b.date || '').localeCompare(a.date || ''),
   cardFn: noteCard,
   count: 4,
+  countKey: 'notes',
+  countUnfiltered: true, // the link goes to /notes, which lists every category
 });
 renderCompanies(document.getElementById('companies-row'));
+renderLatest(document.getElementById('latest-list'));
 
 observeReveals();

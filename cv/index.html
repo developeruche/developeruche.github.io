@@ -63,7 +63,7 @@
   <main id="main">
     <section class="page-hero">
       <div class="container">
-        <span class="section-label">// CURRICULUM VITAE</span>
+        <span class="section-label">CURRICULUM VITAE</span>
         <h1 class="hero-title">DOWNLOAD<br /><span class="text-gradient">MY CV</span></h1>
         <p class="subline">Nwele Uchenna David — systems engineer working in Rust, the Ethereum execution layer, and zkVMs. The download should start on its own; if your browser blocked it, use the button below.</p>
 
@@ -97,7 +97,7 @@
     // and the buttons remain available as a fallback.
     function startDownload() {
       link.click();
-      status.textContent = '// Download started — check your downloads folder.';
+      status.textContent = 'Download started — check your downloads folder.';
       status.dataset.state = 'done';
     }
 
@@ -114,7 +114,7 @@
         startDownload();
       })
       .catch(() => {
-        status.textContent = '// Automatic download unavailable — use the Download PDF button.';
+        status.textContent = 'Automatic download unavailable — use the Download PDF button.';
       });
   </script>
 </body>

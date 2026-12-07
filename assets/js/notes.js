@@ -61,7 +61,7 @@ function renderCategory(filterHost, grid, notes) {
   const items = notes.filter((n) => n.category === section);
 
   if (!items.length) {
-    stateMessage(grid, 'empty', '// No notes here yet. Check back soon.');
+    stateMessage(grid, 'empty', 'No notes here yet. Check back soon.');
     return;
   }
 
@@ -73,7 +73,7 @@ function renderCategory(filterHost, grid, notes) {
     writeTagsToURL(selected);
     const filtered = filterItems(items, selected, bar.categories);
     grid.innerHTML = '';
-    if (!filtered.length) stateMessage(grid, 'empty', '// No notes match these tags.');
+    if (!filtered.length) stateMessage(grid, 'empty', 'No notes match these tags.');
     filtered.forEach((n) => {
       // card() rather than listItem(): a note can cite several resources
       // (write-up, source, spec), and listItem carries a single href.
@@ -94,10 +94,10 @@ function renderCategory(filterHost, grid, notes) {
 
   let notes;
   try {
-    if (grid) stateMessage(grid, 'loading', '// Loading…');
+    if (grid) stateMessage(grid, 'loading', 'Loading…');
     notes = await fetchJSON('/data/notes.json');
   } catch (e) {
-    if (grid) stateMessage(grid, 'error', `// Failed to load. ${e.message}`);
+    if (grid) stateMessage(grid, 'error', `Failed to load. ${e.message}`);
     return;
   }
 

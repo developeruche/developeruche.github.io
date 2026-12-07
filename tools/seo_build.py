@@ -166,7 +166,7 @@ def related_html(items):
         f'<span>{esc(b["desc"])}</span></li>' for b in items)
     return ("<!-- RELATED:START -->\n"
             '      <aside class="related" aria-label="Related reading">\n'
-            '        <span class="section-label">// RELATED READING</span>\n'
+            '        <span class="section-label">RELATED READING</span>\n'
             f'        <ul class="related-list">\n{lis}\n        </ul>\n'
             "      </aside>\n      <!-- RELATED:END -->")
 

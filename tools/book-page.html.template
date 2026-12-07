@@ -44,9 +44,9 @@
     <article class="post container">
       <a class="back-link" href="{{BACK_HREF}}">← {{BACK_LABEL}}</a>
       <header>
-        <span class="section-label">// {{LABEL}}</span>
+        <span class="section-label">{{LABEL}}</span>
         <h1 class="post-title">{{TITLE}}</h1>
-        <p class="post-meta">// <span rel="author">Developer Uche</span> · <time datetime="{{DATE}}">{{DATE}}</time></p>
+        <p class="post-meta"><span rel="author">Developer Uche</span> · <time datetime="{{DATE}}">{{DATE}}</time></p>
       </header>
 
       <div class="post-body">

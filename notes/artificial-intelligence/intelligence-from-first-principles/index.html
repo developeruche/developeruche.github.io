@@ -117,9 +117,9 @@
     <article class="post container">
       <a class="back-link" href="/notes/artificial-intelligence/">← Back to Artificial Intelligence notes</a>
       <header>
-        <span class="section-label">// STUDY NOTE · ARTIFICIAL INTELLIGENCE</span>
+        <span class="section-label">STUDY NOTE · ARTIFICIAL INTELLIGENCE</span>
         <h1 class="post-title">Intelligence from First Principles</h1>
-        <p class="post-meta">// <span rel="author">Developer Uche</span> · <time datetime="2026-09-01">2026-09-01</time></p>
+        <p class="post-meta"><span rel="author">Developer Uche</span> · <time datetime="2026-09-01">2026-09-01</time></p>
         <div class="meta-tags" style="margin-top: var(--space-sm);">
           <span>Intelligence</span>
           <span>Information Theory</span>
@@ -356,7 +356,7 @@
         <hr />
         <h3>4.4 A minimal measurement toolkit</h3>
         <p>All of this runs as written; outputs shown are actual.</p>
-        <pre><code>"""Minimal instruments for the measures in §4.2. numpy only."""
+        <pre><code class="language-python">"""Minimal instruments for the measures in §4.2. numpy only."""
 import numpy as np
 from itertools import product
 
@@ -442,7 +442,7 @@ def amortization_gain(cost_before, cost_after):
     """Bits of compute saved by consolidation. Adds zero world-knowledge."""
     return np.log2(cost_before / cost_after)</code></pre>
         <h4>Worked outputs</h4>
-        <pre><code># (1) A model at 2.1 nats/token vs a uniform-50k-vocab baseline, 1M tokens:
+        <pre><code class="language-python"># (1) A model at 2.1 nats/token vs a uniform-50k-vocab baseline, 1M tokens:
 bits_saved(2.1, np.log(50_000), 1e6)          # 1.258e7  bits  (~1.57 MB saved)
 bits_per_byte(2.1, 1e6, 4.3e6)                # 0.705    bits/byte
 
@@ -522,7 +522,7 @@ amortization_gain(1e9, 1e3)                   # 19.93 bits</code></pre>
       </div>
       <!-- RELATED:START -->
       <aside class="related" aria-label="Related reading">
-        <span class="section-label">// RELATED READING</span>
+        <span class="section-label">RELATED READING</span>
         <ul class="related-list">
           <li><a href="/notes/artificial-intelligence/evolutionary-algorithms/">Evolutionary Algorithms: Genetic Algorithms Explained</a><span>Genetic algorithms from first principles: encoding a function as a binary chromosome, the selection-crossover-mutation loop, and tuning it to converge.</span></li>
           <li><a href="/notes/artificial-intelligence/linear-regression/">Linear Regression Explained: Loss and Gradient Descent</a><span>Linear regression explained: the model equation, L1 vs L2 loss and MAE/MSE/RMSE, gradient descent, and the learning rate, batch size and epoch tradeoffs.</span></li>

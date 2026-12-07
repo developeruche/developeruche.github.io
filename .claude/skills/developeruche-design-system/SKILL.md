@@ -1,57 +1,57 @@
 ---
 name: developeruche-design-system
-description: Light terminal/blueprint design system (tokens, components, colors, typography, spacing, radius, shadows, motion) for the Developer Uche brand — off-white, navy blue, black. Load when building UI, styling pages, or theming React/Tailwind/CSS in this aesthetic.
+description: Design system for the Developer Uche brand (developeruche.github.io) — navy ink on vellum off-white, plus a "dark paper" dark theme; VT323 pixel display, Source Serif 4 reading text, IBM Plex Mono meta. Load when building UI, styling pages, or theming CSS in this brand.
 ---
 
 # Developer Uche Design System
 
-A portable, token-driven design system extracted from the Developer Uche v2
-portfolio and re-themed to a **light** palette. Aesthetic: **light terminal /
-blueprint** — off-white paper (`#F4F2EC`), VT323 + Share Tech Mono pixel fonts,
-all-uppercase text, a single very-dark-navy-blue (`#1B3A6B`) accent, navy ink
-(`#0B1A2E`), and soft navy elevation instead of neon glow.
+**Source of truth (December 2026 refresh):** the live site's
+`assets/css/tokens.css` and `assets/css/site.css`. The `tokens.css`,
+`DESIGN.md`, `components.md` and `design-system.html` files in this folder
+describe the earlier all-caps "terminal" version; where they disagree with the
+rules below, **the rules below win**.
 
-## When to use
-Use whenever you build or restyle UI for this brand — pages, components, color,
-typography, spacing, radius, shadow, or motion decisions. Reference the tokens
-and component specs instead of inventing values.
-
-## How to use
-1. **Tokens** — copy `tokens.css` into the project and import it (e.g. into
-   `globals.css`). Reference semantic CSS variables (`--color-accent`,
-   `--color-surface`, `--space-md`, `--radius-pill`, `--text-base`,
-   `--motion-fast`…). Never hardcode hex/px when a token exists.
-2. **Specs** — read `DESIGN.md` for the full system (brand voice, color tokens,
-   type/spacing scales, layout & grid rules, component catalog) with a one-line
-   RATIONALE per decision so you stay on-system in uncovered cases.
-3. **Components** — read `components.md` for per-component anatomy, variants,
-   states, do/don't, and which tokens each one uses.
-4. **Visual truth** — open `design-system.html` in a browser to see the live
-   palette, type scale, spacing, and every component/state rendered from
-   `tokens.css`.
+## Identity in one line
+An engineer who writes papers: a pixel wordmark (terminal) set against a book
+serif (scholarship), with mono only for the machine-ish bits (dates, tags, code).
 
 ## Core rules
-- **One hue (navy) + paper.** Off-white / navy / black only. When in doubt,
-  deepen the navy or add weight — don't introduce a new hue.
-- **Everything uppercase**, mono fonts; headings = VT323, UI/body = Share Tech Mono.
-- **Body is small (13px) and muted navy-gray (#54627A);** display type carries scale.
-- **Soft navy elevation, not glow.** Prefer shallow `box-shadow` tinted with
-  `var(--color-accent-aXX)`; keep it editorial, not neon.
-- **Voice:** prefix labels with `//`, use `→` for "go deeper" CTAs.
-- **Hover signal:** ink and accent are both dark — use the navy accent **plus**
-  `--glow-accent-*` depth (or an underline), since color alone shifts little.
+- **Palette.** Light: vellum `#F3F4F0` page, `#FBFBF9` surfaces, navy ink
+  `#0B1A2E`, navy accent `#1B3A6B`, muted `#4E5A6D`, rules `#D3D8DF`.
+  Dark ("dark paper", follows the OS, header toggle overrides): `#1B1915` page,
+  cream ink `#ECE5D5`, dusty slate accent `#8E9BAF`. No new hues.
+- **Three type roles, strictly.**
+  - VT323 (pixel): wordmark, page titles, home section titles. Nothing else —
+    never post titles, card titles or body text.
+  - Source Serif 4: everything people read — bios, excerpts, post and card
+    titles (600 weight, sentence case), article bodies (18px / 1.7).
+  - IBM Plex Mono: dates, tags, counts, nav, buttons, code, small uppercase
+    labels (12px, 0.08em tracking).
+- **Body is 17px, sentence case.** Never set reading text in all caps or below 16px.
+- **Structure must be true.** Labels and numbers state real facts (a date, a
+  count like "All 31 posts →", a type like "Note"). No decorative numbering
+  (01/02/03) unless the content is an actual sequence.
+- **Flat and ruled.** Hairline rules (1px) and a heavier ink rule under section
+  titles. Cards: 6px radius, border only, border darkens on hover — no lift,
+  no shadow.
+- **Buttons.** Squared (4px), mono 13px, min 40px tall. One filled primary per
+  view; other actions are outlined or plain underlined text links.
+- **Tags** are plain lowercase mono text separated by middots, not chips.
 
-## Notes
-- The original off-palette magenta/cyan button glows were **retired** to
-  on-system navy elevation (`--shadow-btn-primary[-hover]`).
-- Source left `--text-secondary` / `--font-mono` undefined; `tokens.css` defines
-  them. Always use the tokenized versions.
-- This is the **light** scheme; the original glow-on-black look is available as
-  an optional `[data-theme="dark"]` block at the bottom of `tokens.css`.
+## Do not reintroduce (these read as template / AI-generated)
+- `//` code-comment prefixes on labels, headings or messages.
+- Gradient-filled text or gradient buttons; text-shadow "glows".
+- Masked blueprint-grid page backgrounds.
+- Fade/slide-in-on-scroll for every section; shimmer placeholders.
+- Pill buttons in rows of four with ↗ on each; arrows on every footer link.
+- Repeating the author's name as metadata on his own site.
+
+## Motion and accessibility
+Color/border transitions only (150–200ms). Respect `prefers-reduced-motion`.
+Keep visible focus rings (2px accent, 3px offset). Text contrast ≥ 4.5:1 in
+both themes; tap targets ≥ 40px on phones.
 
 ## Files
-- `tokens.css` — all design tokens (`:root` custom properties).
-- `DESIGN.md` — primary spec + rationale.
-- `components.md` — component catalog.
-- `design-system.html` — live visual reference.
-- `README.md` — install/usage for Claude Design, projects, and skills.
+- `assets/css/tokens.css`, `assets/css/site.css` (site root) — current system.
+- `tokens.css`, `DESIGN.md`, `components.md`, `design-system.html` — earlier
+  version, kept for reference only.

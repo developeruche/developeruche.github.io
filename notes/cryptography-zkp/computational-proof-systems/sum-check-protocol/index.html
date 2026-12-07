@@ -117,9 +117,9 @@
     <article class="post container">
       <a class="back-link" href="/notes/cryptography-zkp/computational-proof-systems/">← Computational Proof Systems contents</a>
       <header>
-        <span class="section-label">// COMPUTATIONAL PROOF SYSTEMS · CHAPTER FOUR</span>
+        <span class="section-label">COMPUTATIONAL PROOF SYSTEMS · CHAPTER FOUR</span>
         <h1 class="post-title">The Sum-Check Protocol</h1>
-        <p class="post-meta">// <span rel="author">Developer Uche</span> · <time datetime="2026-11-06">2026-11-06</time></p>
+        <p class="post-meta"><span rel="author">Developer Uche</span> · <time datetime="2026-11-06">2026-11-06</time></p>
       </header>
 
       <div class="post-body">
@@ -190,7 +190,7 @@ $$</p>
         <p>We work with two structures to implement the <code>Sum Check</code> protocol specification:</p>
         <ol><li>Prover</li><li>Verifier</li></ol>
         <p><strong>Prover interface</strong></p>
-        <pre><code>pub trait ProverInterface&lt;F: PrimeField&gt; {
+        <pre><code class="language-rust">pub trait ProverInterface&lt;F: PrimeField&gt; {
     fn calculate_sum(poly: &amp;Multilinear&lt;F&gt;) -&gt; F;
     fn compute_round_zero_poly&lt;P: MultilinearPolynomialInterface&lt;F&gt;&gt;(
         poly: &amp;P,
@@ -205,7 +205,7 @@ $$</p>
         <p>Info:</p>
         <ul><li>The generic <code>PrimeField</code> comes from the <code>ark_ff</code> crate.</li><li><code>calculate_sum</code>: computes the sum of the polynomial over the Boolean hypercube.</li><li><code>compute_round_zero_poly</code>: computes the polynomial of the first round, $g_1$ in the walkthrough above. The code numbers rounds from zero.</li><li><code>sum_check_proof</code>: the main function of the prover, computing the <code>SumCheckProof</code> of the given polynomial.</li></ul>
         <p><strong>Verifier interface</strong></p>
-        <pre><code>pub trait VerifierInterface&lt;F: PrimeField&gt; {
+        <pre><code class="language-rust">pub trait VerifierInterface&lt;F: PrimeField&gt; {
     fn verify&lt;P: MultilinearPolynomialInterface&lt;F&gt; + Clone&gt;(proof: &amp;SumCheckProof&lt;F, P&gt;) -&gt; bool;
 }</code></pre>
         <p>Info:</p>
@@ -213,7 +213,7 @@ $$</p>
         <p><strong>Note: this is a non-interactive implementation, using a Fiat-Shamir transcript.</strong> See <a href="/notes/cryptography-zkp/computational-proof-systems/interactive-and-non-interactive-proofs/">the chapter on interactive and non-interactive proofs</a> if you haven't.</p>
         <h3>Defining Data Structures</h3>
         <p><code>Prover</code> and <code>Verifier</code> are empty structs that the interfaces hang off. The main data structure is the proof itself:</p>
-        <pre><code>#[derive(Clone, PartialEq, Eq, Hash, Default, Debug)]
+        <pre><code class="language-rust">#[derive(Clone, PartialEq, Eq, Hash, Default, Debug)]
 pub struct SumCheckProof&lt;F: PrimeField, P: MultilinearPolynomialInterface&lt;F&gt;&gt; {
     pub polynomial: P,
     pub round_poly: Vec&lt;P&gt;,
@@ -225,7 +225,7 @@ pub struct SumCheckProof&lt;F: PrimeField, P: MultilinearPolynomialInterface&lt;
         <h3>Implementing the Interfaces</h3>
         <p>Now that the interfaces and data structures are laid out, we implement these interfaces, starting with the <code>Prover</code>.</p>
         <p><strong>Prover implementation</strong></p>
-        <pre><code>#[derive(Clone, Default, Debug)]
+        <pre><code class="language-rust">#[derive(Clone, Default, Debug)]
 pub struct Prover;
 
 impl&lt;F: PrimeField&gt; ProverInterface&lt;F&gt; for Prover {
@@ -299,7 +299,7 @@ impl&lt;F: PrimeField&gt; ProverInterface&lt;F&gt; for Prover {
         <ul><li>Sample a pseudo-random response from the <code>transcript</code>, and save it, as it is needed in later rounds.</li><li>Perform partial evaluations of the main polynomial, with the sampled values fixed and the remaining variables running over the hypercube.</li><li>Append the resulting polynomial to the <code>transcript</code>, and push it to <code>round_poly</code>.</li><li>Finally, use all of this data to create the <code>SumCheckProof</code>.</li></ul>
         <p><strong>Verifier implementation</strong></p>
         <p>The verifier has just one function, <code>verify</code>, which returns <code>true</code> or <code>false</code> for a given <code>SumCheckProof</code>.</p>
-        <pre><code>impl&lt;F: PrimeField&gt; VerifierInterface&lt;F&gt; for Verifier {
+        <pre><code class="language-rust">impl&lt;F: PrimeField&gt; VerifierInterface&lt;F&gt; for Verifier {
     fn verify&lt;P: MultilinearPolynomialInterface&lt;F&gt;&gt;(proof: &amp;SumCheckProof&lt;F, P&gt;) -&gt; bool {
         // steps
         // 1. eval poly_0 at 0 and 1 and check if the sum is equal to the sum in the proof [done]
@@ -410,7 +410,7 @@ impl&lt;F: PrimeField&gt; ProverInterface&lt;F&gt; for Prover {
       </nav>
       <!-- RELATED:START -->
       <aside class="related" aria-label="Related reading">
-        <span class="section-label">// RELATED READING</span>
+        <span class="section-label">RELATED READING</span>
         <ul class="related-list">
           <li><a href="/notes/cryptography-zkp/computational-proof-systems/hyperplonk/">HyperPlonk: PLONK Without FFTs on the Hypercube</a><span>A study companion to HyperPlonk: replacing Plonk&#x27;s FFTs with sum-check over the Boolean hypercube, the zero check, and cheap high-degree gates.</span></li>
           <li><a href="/notes/cryptography-zkp/computational-proof-systems/succinct-gkr-protocol/">Succinct GKR with Multilinear KZG Commitments</a><span>Combining GKR with multilinear KZG: committing to the input, what actually gets smaller, a worked example, Rust code and a soundness gap.</span></li>

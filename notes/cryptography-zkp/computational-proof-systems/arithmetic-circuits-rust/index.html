@@ -117,9 +117,9 @@
     <article class="post container">
       <a class="back-link" href="/notes/cryptography-zkp/computational-proof-systems/">← Computational Proof Systems contents</a>
       <header>
-        <span class="section-label">// COMPUTATIONAL PROOF SYSTEMS · CHAPTER ONE</span>
+        <span class="section-label">COMPUTATIONAL PROOF SYSTEMS · CHAPTER ONE</span>
         <h1 class="post-title">Arithmetic Circuits in Rust</h1>
-        <p class="post-meta">// <span rel="author">Developer Uche</span> · <time datetime="2026-11-06">2026-11-06</time></p>
+        <p class="post-meta"><span rel="author">Developer Uche</span> · <time datetime="2026-11-06">2026-11-06</time></p>
       </header>
 
       <div class="post-body">
@@ -130,13 +130,13 @@
         <p>You can find the complete code implementation <a href="https://github.com/developeruche/cryptography-n-zk-research/tree/main/primitives/circuits" target="_blank" rel="noopener noreferrer">here</a>.</p>
         <h3>Interface and Data Structures</h3>
         <p>This circuit needs just one method, responsible for evaluating the circuit on some given input.</p>
-        <pre><code>pub trait CircuitInterface {
+        <pre><code class="language-rust">pub trait CircuitInterface {
     fn evaluate&lt;F&gt;(&amp;self, input: &amp;[F]) -&gt; CircuitEvaluation&lt;F&gt;
     where
         F: Add&lt;Output = F&gt; + Mul&lt;Output = F&gt; + Copy;
 }</code></pre>
         <p><strong>Data structures</strong></p>
-        <pre><code>#[derive(Clone, PartialEq, Eq, Hash, Default, Debug)]
+        <pre><code class="language-rust">#[derive(Clone, PartialEq, Eq, Hash, Default, Debug)]
 pub struct Circuit {
     pub layers: Vec&lt;CircuitLayer&gt;,
 }
@@ -159,7 +159,7 @@ pub enum GateType {
 }</code></pre>
         <ul><li><code>Circuit</code>: The entire arithmetic circuit. It contains multiple layers of gates. Layer 0 is the output layer, and the last layer is the one closest to the inputs.</li><li><code>CircuitLayer</code>: A single layer within the circuit, containing multiple gates. This organizes gates into layers, which helps with implementing and understanding the flow of computation.</li><li><code>Gate</code>: An individual gate within a layer. <code>g_type</code> indicates the operation the gate performs (<code>Add</code> or <code>Mul</code>). <code>inputs</code> holds two indices, which refer to outputs of the layer below it or, for the last layer, to the input values.</li><li><code>GateType</code>: An enum defining the operations a gate can perform.</li></ul>
         <p>Here is how this circuit is constructed:</p>
-        <pre><code>// sample circuit evaluation
+        <pre><code class="language-rust">// sample circuit evaluation
 //        100(*)        - layer 0
 //       /      \
 //   5(+)_0    20(*)_1  - layer 1
@@ -174,7 +174,7 @@ let circuit = Circuit::new(vec![layer_0, layer_1]);</code></pre>
         <h3>Interface Implementation</h3>
         <p>This implementation evaluates the circuit on given input values, computing the output of each gate layer by layer, starting from the inputs.</p>
         <p>The <code>evaluate</code> method takes a slice of inputs and returns a <code>CircuitEvaluation&lt;F&gt;</code>, where <code>F</code> is any type that supports addition and multiplication. The <code>CircuitEvaluation</code> struct holds the result: a vector of layers, where each layer is a vector of gate outputs.</p>
-        <pre><code>impl CircuitInterface for Circuit {
+        <pre><code class="language-rust">impl CircuitInterface for Circuit {
     fn evaluate&lt;F&gt;(&amp;self, input: &amp;[F]) -&gt; CircuitEvaluation&lt;F&gt;
     where
         F: Add&lt;Output = F&gt; + Mul&lt;Output = F&gt; + Copy,
@@ -203,7 +203,7 @@ let circuit = Circuit::new(vec![layer_0, layer_1]);</code></pre>
         <p><strong>How it works</strong></p>
         <ol><li><strong>Initialization</strong>: <code>layers</code> is created to hold the results of each layer, <code>current_input</code> is set to the input, and the input is pushed as the first entry of <code>layers</code>.</li><li><strong>Layer processing</strong>: The method iterates over the circuit layers in reverse with <code>self.layers.iter().rev()</code>, because the last layer is the one that reads the inputs. Each gate is evaluated according to its type (<code>GateType::Add</code> or <code>GateType::Mul</code>), the results are collected into <code>temp_layer</code> and pushed onto <code>layers</code>, and <code>current_input</code> then points at this new layer.</li><li><strong>Finalization</strong>: <code>layers</code> is reversed, so the result runs from output to input: <code>layers[0]</code> is the circuit output and the last entry is the original input. This matches the layer numbering of the circuit.</li></ol>
         <p>Here is sample code for building and executing a <code>Circuit</code> on some <code>input</code>. The result is <code>[[100], [5, 20], [2, 3, 4, 5]]</code>.</p>
-        <pre><code>let layer_0 = CircuitLayer::new(vec![Gate::new(GateType::Mul, [0, 1])]);
+        <pre><code class="language-rust">let layer_0 = CircuitLayer::new(vec![Gate::new(GateType::Mul, [0, 1])]);
 let layer_1 = CircuitLayer::new(vec![
     Gate::new(GateType::Add, [0, 1]),
     Gate::new(GateType::Mul, [2, 3]),
@@ -224,7 +224,7 @@ let evaluation = circuit.evaluate(&amp;input);</code></pre>
       </nav>
       <!-- RELATED:START -->
       <aside class="related" aria-label="Related reading">
-        <span class="section-label">// RELATED READING</span>
+        <span class="section-label">RELATED READING</span>
         <ul class="related-list">
           <li><a href="/notes/cryptography-zkp/computational-proof-systems/arithmetic-circuits/">Arithmetic Circuits for Zero-Knowledge Proofs</a><span>What arithmetic circuits are, how their wires and gates compute polynomials over a finite field, and how they differ from Boolean circuits.</span></li>
           <li><a href="/notes/cryptography-zkp/computational-proof-systems/batch-univariate-kzg/">Batch KZG: Opening at Many Points with One Proof</a><span>Batch KZG opens one polynomial at several points with a single proof, using an interpolated remainder and a vanishing polynomial. Includes an example.</span></li>

@@ -125,7 +125,7 @@
       <a class="back-link" href="/publications.html">← Back to publications</a>
 
       <header class="pub-head">
-        <span class="section-label">// PUBLICATION</span>
+        <span class="section-label">PUBLICATION</span>
         <h1 class="pub-title">{{TITLE}}</h1>
         <div class="pub-byline">
           <strong>{{AUTHORS}}</strong>
@@ -158,7 +158,7 @@
           <button type="button" id="v-in" aria-label="Zoom in" disabled>+</button>
         </div>
         <div class="viewer-pages" id="v-pages">
-          <p class="viewer-msg" id="v-msg">// Rendering…</p>
+          <p class="viewer-msg" id="v-msg">Rendering…</p>
         </div>
       </section>
     </article>

@@ -125,7 +125,11 @@ def convert(md):
                 buf.append(lines[i]); i += 1
             i += 1  # skip closing fence
             code = esc("\n".join(buf))
-            out_lines.append(stash(f"<pre><code>{code}</code></pre>"))
+            # Keep the fence's language (```rust) as class="language-rust" so the
+            # site's highlighter (assets/js/code.js) doesn't have to guess.
+            lang = re.sub(r"[^a-z0-9+#-]", "", m.group(1).strip().split()[0].lower()) if m.group(1).strip() else ""
+            cls = f' class="language-{lang}"' if lang else ""
+            out_lines.append(stash(f"<pre><code{cls}>{code}</code></pre>"))
         else:
             out_lines.append(line)
             i += 1

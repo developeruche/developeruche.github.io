@@ -50,10 +50,10 @@
     <article class="post container">
       <a class="back-link" href="/blog.html">← Back to blogs</a>
       <header>
-        <span class="section-label">// TECHNICAL WRITING</span>
+        <span class="section-label">TECHNICAL WRITING</span>
         <h1 class="post-title">{{TITLE}}</h1>
         <img class="post-hero-img" src="{{HERO_SRC}}" alt="{{HERO_ALT}}" />
-        <p class="post-meta">// <span rel="author">Developer Uche</span> · <time datetime="{{DATE}}">{{DATE}}</time> · {{READ_TIME}} min read</p>
+        <p class="post-meta"><span rel="author">Developer Uche</span> · <time datetime="{{DATE}}">{{DATE}}</time> · {{READ_TIME}} min read</p>
         <div class="meta-tags" style="margin-top: var(--space-sm);">
 {{TAGS_HTML}}
         </div>

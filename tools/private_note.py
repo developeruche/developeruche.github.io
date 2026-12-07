@@ -97,9 +97,9 @@ def build_index(key, notes):
         for n in notes)
     article = (
         '<header>\n'
-        '  <span class="section-label">// PRIVATE NOTES</span>\n'
+        '  <span class="section-label">PRIVATE NOTES</span>\n'
         '  <h1 class="post-title">Private Notes</h1>\n'
-        f'  <p class="post-meta">// {len(notes)} note{"s" if len(notes) != 1 else ""}, newest first</p>\n'
+        f'  <p class="post-meta">{len(notes)} note{"s" if len(notes) != 1 else ""}, newest first</p>\n'
         '</header>\n'
         f'<div class="card-grid card-grid--list" style="margin-top: var(--space-lg);">{cards}</div>\n'
     )
@@ -138,9 +138,9 @@ def main():
     article = (
         '<a class="back-link" href="/private/">← All private notes</a>\n'
         '<header>\n'
-        '  <span class="section-label">// PRIVATE NOTE</span>\n'
+        '  <span class="section-label">PRIVATE NOTE</span>\n'
         f'  <h1 class="post-title">{e(a.title)}</h1>\n'
-        f'  <p class="post-meta">// <span rel="author">Developer Uche</span> · '
+        f'  <p class="post-meta"><span rel="author">Developer Uche</span> · '
         f'<time datetime="{a.date}">{a.date}</time></p>\n'
         + (f'  <div class="meta-tags" style="margin-top: var(--space-sm);">{tags_html(tags)}</div>\n'
            if tags else '')

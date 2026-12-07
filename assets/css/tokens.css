@@ -21,13 +21,13 @@
   /* ── COLOR · PRIMITIVES ─────────────────────────────────────────────────
      Light-mode palette: off-white paper, a navy "ink" scale, and black.
      Navy steps are stepped by lightness so neutrals stay on-hue. */
-  --color-offwhite:        #F4F2EC; /* paper — page background               */
-  --color-offwhite-raised: #FCFBF8; /* lifted paper — cards/surfaces         */
+  --color-offwhite:        #F3F4F0; /* vellum — page background (cool, not cream) */
+  --color-offwhite-raised: #FBFBF9; /* lifted vellum — cards/surfaces        */
   --color-white:           #FFFFFF; /* pure white (rare, max-light strokes)  */
   --color-navy-900:        #0B1A2E; /* very dark navy — primary "ink" text   */
   --color-navy-700:        #1B3A6B; /* navy blue — THE accent                */
-  --color-navy-500:        #54627A; /* navy-gray — muted / body text         */
-  --color-navy-200:        #C9D0DB; /* light navy-gray — borders/dividers    */
+  --color-navy-500:        #4E5A6D; /* navy-gray — muted / secondary text    */
+  --color-navy-200:        #D3D8DF; /* light navy-gray — borders/dividers    */
   --color-navy-100:        #E7EAF0; /* faint navy tint — chip fills          */
   --color-black:           #000000; /* true black — max-contrast emphasis    */
 
@@ -42,6 +42,18 @@
   --color-accent-hover:var(--color-navy-900);        /* deepened accent      */
   --color-on-accent:   var(--color-offwhite);        /* text on navy fills   */
   --color-danger:      #9B1C1C;                      /* error messages       */
+
+  /* Code blocks: muted, ink-like syntax colours on a slightly cooler panel. */
+  --code-bg:       #F6F7F4;
+  --code-bar:      #EEF0EC;
+  --code-text:     #1F2A3A;
+  --code-comment:  #667085;
+  --code-keyword:  #1B3A6B;
+  --code-string:   #2D6A47;
+  --code-number:   #94470F;
+  --code-type:     #0D5F6B;
+  --code-function: #0B1A2E;
+  --code-meta:     #7A4B12;
 
   /* Aliases for the two UNDEFINED vars the source SVGs reference.
      The original site left these undefined (silent failure); we map them
@@ -62,13 +74,17 @@
   /* ── GRADIENTS ─────────────────────────────────────────────────────────
      Monochromatic NAVY ramp (was white→gray on the dark theme). Used for the
      primary button fill, text emphasis, particles, and the footer hairline. */
-  --gradient-mono:     linear-gradient(90deg, #1B3A6B, #54627A);
-  --gradient-header:   linear-gradient(180deg, rgba(244,242,236,0.92) 0%, transparent 100%);
+  --gradient-mono:     linear-gradient(90deg, #1B3A6B, #54627A); /* legacy; no longer used for UI */
+  --gradient-header:   rgba(243, 244, 240, 0.9);  /* translucent header bar  */
 
   /* ── TYPOGRAPHY ────────────────────────────────────────────────────────
-     Two Google pixel/mono fonts. Everything is UPPERCASE by default. */
-  --font-heading: 'VT323', monospace;          /* display headings (pixel)   */
-  --font-ui:      'Share Tech Mono', monospace; /* body, UI, buttons          */
+     Three roles. The pixel face is the signature and is used with restraint:
+     wordmark, page titles and section titles only. Everything people READ is
+     set in a book serif (it also sits naturally beside KaTeX math). Dates,
+     tags, nav and code use the mono. */
+  --font-heading: 'VT323', monospace;                              /* display (pixel) */
+  --font-body:    'Source Serif 4', 'Source Serif Pro', Georgia, serif; /* reading     */
+  --font-ui:      'IBM Plex Mono', ui-monospace, Menlo, monospace;  /* meta, UI, code  */
   /* alias used by inline SVG <text> font-family (was undefined in source) */
   --font-mono:    var(--font-ui);
 
@@ -77,23 +93,24 @@
 
   /* Type scale — values truly present in the source.
      Base UI size is an unusually small 13px. */
-  --text-xs:      11px;   /* footer-bottom, meta chips, tag-link             */
-  --text-sm:      12px;   /* read-more, footer caption, mini-card            */
-  --text-base:    13px;   /* body, paragraphs, buttons (DEFAULT)             */
-  --text-md:      14px;   /* nav logo word, subsection-title, inline links   */
-  --text-lg:      16px;   /* newsletter submit arrow                         */
-  --text-xl:      20px;   /* .logo glyph, card-title                         */
-  --text-2xl:     24px;   /* list-item h3                                    */
+  /* Mono UI sizes (xs–md) stay small; reading sizes start at 17px. */
+  --text-xs:      12px;   /* mono meta: dates, tags, counts                  */
+  --text-sm:      13px;   /* mono UI: nav, buttons, labels                   */
+  --text-base:    17px;   /* serif body copy (DEFAULT)                       */
+  --text-md:      14px;   /* mono, slightly larger UI                        */
+  --text-lg:      19px;   /* serif lead paragraph                            */
+  --text-xl:      21px;   /* serif card / row titles                         */
+  --text-2xl:     24px;   /* serif article sub-headings                      */
   /* Fluid display sizes */
   --text-hero:    clamp(4rem, 10vw, 8.5rem);  /* .hero-title                 */
   --text-section: clamp(3rem, 6vw, 5rem);     /* .section-title              */
 
   --leading-tight:  0.9;   /* h1–h3                                          */
   --leading-snug:   1.2;   /* list-item h3                                   */
-  --leading-base:   1.5;   /* body                                          */
+  --leading-base:   1.6;   /* body                                          */
 
-  --tracking-tight: 0.5px; /* paragraphs                                     */
-  --tracking-wide:  2px;   /* hero-title, subsection-title                   */
+  --tracking-tight: 0;     /* paragraphs (serif: no added tracking)          */
+  --tracking-wide:  0.08em;/* small mono uppercase labels                    */
 
   /* ── SPACING ───────────────────────────────────────────────────────────
      Source scale (rem). Non-linear: roughly a x2 ramp. */
@@ -130,9 +147,9 @@
      No radius token existed; reconstructed from observed values. */
   --radius-xs:   4px;    /* meta-tag chip                                    */
   --radius-sm:   8px;    /* mini-card                                        */
-  --radius-md:  16px;    /* info-card                                        */
-  --radius-pill-sm: 20px;/* tag-link pill                                    */
-  --radius-pill: 30px;   /* buttons                                          */
+  --radius-md:   6px;    /* cards, images (was a soft 16px)                  */
+  --radius-pill-sm: 4px; /* filter chips                                     */
+  --radius-pill: 4px;    /* buttons: squared, like keys, not pills           */
   --radius-full: 50%;    /* avatar, particles                               */
 
   /* ── BORDER WIDTH ──────────────────────────────────────────────────────*/
@@ -143,17 +160,18 @@
      Light mode: emitted "glow" → soft navy-tinted elevation. The glow-* token
      NAMES are kept (components reference them) but now read as gentle depth. */
   --shadow-card-hover:  0 10px 30px var(--color-scrim-80);
-  --glow-accent-sm:     0 1px 2px var(--color-accent-a20);   /* labels       */
-  --glow-accent-md:     0 1px 3px var(--color-accent-a30);   /* link hover   */
-  --glow-accent-lg:     0 2px 6px var(--color-accent-a40);   /* logo         */
+  /* Glows retired: text-shadow "glow" on hover read as template styling. */
+  --glow-accent-sm:     none;
+  --glow-accent-md:     none;
+  --glow-accent-lg:     none;
   --glow-inset-accent:  inset 0 0 0 1px var(--color-accent); /* btn 2ary ring*/
   /* Primary button elevation — now on-system navy (was magenta/cyan drift) */
-  --shadow-btn-primary:        0 2px 8px  var(--color-accent-a30);
-  --shadow-btn-primary-hover:  0 6px 16px var(--color-accent-a50);
+  --shadow-btn-primary:        none;
+  --shadow-btn-primary-hover:  none;
 
   /* ── MOTION ────────────────────────────────────────────────────────────*/
-  --motion-fast:    0.3s;   /* links, buttons, newsletter border            */
-  --motion-medium:  0.4s;   /* info-card border + shadow                    */
+  --motion-fast:    0.15s;  /* links, buttons                               */
+  --motion-medium:  0.2s;   /* card border                                  */
   --motion-slow:    1s;     /* slide-up reveal                              */
   --motion-slower:  1.5s;   /* fade-in reveal                               */
   --motion-draw:    2s;     /* SVG stroke-dashoffset draw                   */
@@ -205,6 +223,16 @@
     --color-accent-hover: #B4BDCA;
     --color-on-accent:    var(--color-paper-dark);
     --color-danger:       #F0A39B;
+    --code-bg:       #201E1A;
+    --code-bar:      #26231E;
+    --code-text:     #E2DBCB;
+    --code-comment:  #938A78;
+    --code-keyword:  #A4B6D2;
+    --code-string:   #AECA9E;
+    --code-number:   #DCA56C;
+    --code-type:     #8DBDB4;
+    --code-function: #F1EADB;
+    --code-meta:     #CDAE73;
 
     --color-accent-a20:  rgba(142, 155, 175, 0.20);
     --color-accent-a30:  rgba(142, 155, 175, 0.30);
@@ -215,7 +243,7 @@
     --color-scrim-80:    rgba(0, 0, 0, 0.45);
 
     --gradient-mono:     linear-gradient(90deg, #8E9BAF, #7B879A);
-    --gradient-header:   linear-gradient(180deg, rgba(27, 25, 21, 0.92) 0%, transparent 100%);
+    --gradient-header:   rgba(27, 25, 21, 0.9);
   }
 }
 :root[data-theme="dark"] {
@@ -238,6 +266,16 @@
   --color-accent-hover: #B4BDCA;
   --color-on-accent:    var(--color-paper-dark);
   --color-danger:       #F0A39B;
+  --code-bg:       #201E1A;
+  --code-bar:      #26231E;
+  --code-text:     #E2DBCB;
+  --code-comment:  #938A78;
+  --code-keyword:  #A4B6D2;
+  --code-string:   #AECA9E;
+  --code-number:   #DCA56C;
+  --code-type:     #8DBDB4;
+  --code-function: #F1EADB;
+  --code-meta:     #CDAE73;
 
   --color-accent-a20:  rgba(142, 155, 175, 0.20);
   --color-accent-a30:  rgba(142, 155, 175, 0.30);
@@ -248,5 +286,5 @@
   --color-scrim-80:    rgba(0, 0, 0, 0.45);
 
   --gradient-mono:     linear-gradient(90deg, #8E9BAF, #7B879A);
-  --gradient-header:   linear-gradient(180deg, rgba(27, 25, 21, 0.92) 0%, transparent 100%);
+  --gradient-header:   rgba(27, 25, 21, 0.9);
 }

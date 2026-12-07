@@ -117,9 +117,9 @@
     <article class="post container">
       <a class="back-link" href="/notes/cryptography-zkp/computational-proof-systems/">← Computational Proof Systems contents</a>
       <header>
-        <span class="section-label">// COMPUTATIONAL PROOF SYSTEMS · CHAPTER THREE</span>
+        <span class="section-label">COMPUTATIONAL PROOF SYSTEMS · CHAPTER THREE</span>
         <h1 class="post-title">Multilinear KZG Polynomial Commitment Scheme</h1>
-        <p class="post-meta">// <span rel="author">Developer Uche</span> · <time datetime="2026-11-06">2026-11-06</time></p>
+        <p class="post-meta"><span rel="author">Developer Uche</span> · <time datetime="2026-11-06">2026-11-06</time></p>
       </header>
 
       <div class="post-body">
@@ -132,7 +132,7 @@
         <p>$$f(x,y) = [4, 5, 5, 8]$$</p>
         <h3>Generating the Structured Reference String (SRS)</h3>
         <p>The structured reference string (SRS) consists of encodings in $\mathbb{G}_1$ of all Lagrange basis polynomials, evaluated at a randomly chosen input $\tau \in \mathbb{F}^{\ell}$. That is, if $\chi_1, \ldots, \chi_{2^{\ell}}$ denotes an enumeration of the $2^{\ell}$ Lagrange basis polynomials, the SRS contains $(g_1^{\chi_1(\tau)}, \ldots, g_1^{\chi_{2^{\ell}}(\tau)})$. The toxic waste that must be discarded, because it can be used to destroy binding, is the value $\tau$. Recall that $\ell$ is the number of variables of the multilinear polynomial.</p>
-        <pre><code>pub struct MultiLinearSRS&lt;P: Pairing&gt; {
+        <pre><code class="language-rust">pub struct MultiLinearSRS&lt;P: Pairing&gt; {
     pub g1_power_of_taus: Vec&lt;P::G1&gt;, // this is an expression of g1^tau^i over the boolean hypercube (every possible combination of each monomial)
     pub g2_power_of_taus: Vec&lt;P::G2&gt;, // this is a vector of g2^tau^i
 }</code></pre>
@@ -140,7 +140,7 @@
         <p>$$\texttt{g2\_power\_of\_taus} = [g_2^{\tau_1}, \ldots, g_2^{\tau_{\ell}}]$$</p>
         <h3>Commit Function</h3>
         <p>This function commits to the polynomial, returning a group element that can be used for verification later. This is what the function interface looks like:</p>
-        <pre><code>fn commit&lt;F: PrimeField&gt;(srs: &amp;MultiLinearSRS&lt;P&gt;, poly: &amp;Multilinear&lt;F&gt;) -&gt; P::G1</code></pre>
+        <pre><code class="language-rust">fn commit&lt;F: PrimeField&gt;(srs: &amp;MultiLinearSRS&lt;P&gt;, poly: &amp;Multilinear&lt;F&gt;) -&gt; P::G1</code></pre>
         <p>It takes the <code>srs</code> and the <code>poly</code> to commit to, and returns the commitment.</p>
         <p>This function is quite simple: it raises each element of the <code>srs</code> to the matching evaluation in <code>poly</code>, and multiplies the results together. Mathematically, if</p>
         <p>$$q(X) = \sum_{i=1}^{2^{\ell}} c_i \chi_i(X)$$</p>
@@ -149,7 +149,7 @@
         <p>which can be computed given the values $g_1^{\chi_i(\tau)}$ for all $i$, even without knowing $\tau$.</p>
         <h3>Opening Function</h3>
         <p>This is also known as making an evaluation and creating a proof for it. This is what the interface of <code>open</code> looks like:</p>
-        <pre><code>fn open&lt;F: PrimeField&gt;(
+        <pre><code class="language-rust">fn open&lt;F: PrimeField&gt;(
     srs: &amp;MultiLinearSRS&lt;P&gt;,
     poly: &amp;Multilinear&lt;F&gt;,
     point: &amp;[F],
@@ -217,7 +217,7 @@
       </nav>
       <!-- RELATED:START -->
       <aside class="related" aria-label="Related reading">
-        <span class="section-label">// RELATED READING</span>
+        <span class="section-label">RELATED READING</span>
         <ul class="related-list">
           <li><a href="/notes/cryptography-zkp/computational-proof-systems/batch-univariate-kzg/">Batch KZG: Opening at Many Points with One Proof</a><span>Batch KZG opens one polynomial at several points with a single proof, using an interpolated remainder and a vanishing polynomial. Includes an example.</span></li>
           <li><a href="/notes/cryptography-zkp/computational-proof-systems/univariate-kzg/">Univariate KZG: Worked Example and Rust Code</a><span>Univariate KZG in practice: recommended resources, a small worked commit, open and verify example, and a Rust implementation.</span></li>

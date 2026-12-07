@@ -31,9 +31,9 @@
   <main id="main">
     <article class="post container" id="private-note">
       <header>
-        <span class="section-label">// PRIVATE NOTE</span>
+        <span class="section-label">PRIVATE NOTE</span>
         <h1 class="post-title">Locked</h1>
-        <p class="post-meta">// This note is encrypted. Enter the passphrase to read it.</p>
+        <p class="post-meta">This note is encrypted. Enter the passphrase to read it.</p>
       </header>
 
       <form class="unlock" id="unlock" autocomplete="off">
@@ -88,6 +88,7 @@
         article.appendChild(lock);
         // Only notes encrypted with --math load KaTeX. A failed load leaves raw TeX.
         if (doc.math) typeset(article).catch((e) => console.warn('KaTeX failed to load', e));
+        import('/assets/js/code.js').then((m) => m.enhanceCode(article)).catch((e) => console.warn(e));
       }
 
       const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';

@@ -117,9 +117,9 @@
     <article class="post container">
       <a class="back-link" href="/notes/blockchain/">← Back to Blockchain notes</a>
       <header>
-        <span class="section-label">// STUDY NOTE · BLOCKCHAIN</span>
+        <span class="section-label">STUDY NOTE · BLOCKCHAIN</span>
         <h1 class="post-title">Partially Signed Bitcoin Transactions (PSBT): BIP174 and BIP370</h1>
-        <p class="post-meta">// <span rel="author">Developer Uche</span> · <time datetime="2026-10-19">2026-10-19</time></p>
+        <p class="post-meta"><span rel="author">Developer Uche</span> · <time datetime="2026-10-19">2026-10-19</time></p>
         <div class="meta-tags" style="margin-top: var(--space-sm);">
           <span>Bitcoin</span>
           <span>PSBT</span>
@@ -140,18 +140,18 @@
         <h2>2. Roles</h2>
         <p>BIP174 divides the work into roles. One program often plays several (a wallet is usually Creator, Updater, Finalizer and Extractor at once), but each role has a defined job and a defined set of checks.</p>
         <table><thead><tr><th>Role</th><th>Job</th><th>Bitcoin Core RPC</th></tr></thead><tbody><tr><td>Creator</td><td>Starts the PSBT: in v0 with the complete unsigned transaction, in v2 with an empty one</td><td><code>createpsbt</code>, <code>walletcreatefundedpsbt</code></td></tr><tr><td>Constructor (v2 only)</td><td>Adds inputs and outputs while the PSBT still allows it</td><td></td></tr><tr><td>Updater</td><td>Adds the data signers need: UTXOs, scripts, derivation paths, sighash types</td><td><code>utxoupdatepsbt</code>, <code>walletprocesspsbt</code></td></tr><tr><td>Signer</td><td>Verifies that data and adds its signatures</td><td><code>walletprocesspsbt</code>, <code>descriptorprocesspsbt</code></td></tr><tr><td>Combiner</td><td>Merges copies of the same PSBT that different parties have worked on</td><td><code>combinepsbt</code></td></tr><tr><td>Input Finalizer</td><td>Turns each input's signatures and scripts into a final scriptSig and witness</td><td><code>finalizepsbt</code></td></tr><tr><td>Transaction Extractor</td><td>Produces the network transaction once every input is final</td><td><code>finalizepsbt</code></td></tr></tbody></table>
-        <pre><code>Creator ─► Constructor ─► Updater ─┬─► Signer A ─┐
+        <pre><code class="language-text">Creator ─► Constructor ─► Updater ─┬─► Signer A ─┐
            (v2 only)               └─► Signer B ─┴─► Combiner ─► Input Finalizer ─► Transaction Extractor</code></pre>
         <p>Signers can also work in sequence, each passing its output to the next, in which case no Combiner is needed. In Bitcoin Core, <code>decodepsbt</code> prints any PSBT and <code>analyzepsbt</code> reports which role it needs next.</p>
         <h2>3. The wire format</h2>
-        <pre><code>psbt   := magic global-map input-map* output-map*
+        <pre><code class="language-text">psbt   := magic global-map input-map* output-map*
 magic  := 0x70 0x73 0x62 0x74 0xff            "psbt" followed by 0xff
 map    := record* 0x00
 record := keylen keytype keydata valuelen value</code></pre>
         <ul><li><strong>Lengths and types are compact-size integers</strong>, the variable-length encoding transactions use: one byte below <code>0xfd</code>, otherwise a <code>0xfd</code>, <code>0xfe</code> or <code>0xff</code> prefix followed by 2, 4 or 8 bytes. <code>keylen</code> covers <code>keytype</code> and <code>keydata</code> together, and <code>keytype</code> must be minimally encoded.</li><li><strong>There is one input map per transaction input and one output map per output, in order.</strong> Maps carry no index or count of their own. A v0 parser learns how many to read from the unsigned transaction, a v2 parser from <code>INPUT_COUNT</code> and <code>OUTPUT_COUNT</code>.</li><li><strong>A key is <code>keytype ‖ keydata</code>, and it must be unique within its map.</strong> A PSBT with a duplicate key is invalid. Key data is what lets one type appear several times: an input has one <code>PARTIAL_SIG</code> record per public key, each keyed by that key.</li><li><strong><code>0x00</code> ends a map</strong>, because no real key has length zero.</li><li><strong>Unknown types are passed through untouched.</strong> This is the extension mechanism: new BIPs register new types in a registry kept next to BIP174, and old software keeps carrying them. Type <code>0xFC</code> is a proprietary namespace for internal use; its key data starts with an identifier string and a subtype.</li><li><strong>The <code>0xff</code> in the magic makes PSBTs and transactions mutually unparseable.</strong> No transaction parser accepts a PSBT, and no PSBT parser accepts a transaction.</li><li><strong><code>PSBT_GLOBAL_VERSION</code> (<code>0xFB</code>) holds the version; if it is absent, the version is 0.</strong> A parser that sees a version it doesn't know must stop, because the PSBT may contain types it cannot safely ignore.</li><li><strong>PSBT files are binary, with the extension <code>.psbt</code>.</strong> As text, PSBTs are base64, which is why they start with <code>cHNidP8</code>.</li></ul>
         <h3>A fresh PSBT, byte by byte</h3>
         <p>This is the Creator's output from BIP174's test vectors: a version 0 PSBT for a transaction with two inputs and two outputs, 167 bytes in all.</p>
-        <pre><code>70 73 62 74 ff                  magic: "psbt" + 0xff
+        <pre><code class="language-text">70 73 62 74 ff                  magic: "psbt" + 0xff
 01 00                           key: length 1, type 0x00 (PSBT_GLOBAL_UNSIGNED_TX)
 9a                              value: 154 bytes follow
    02000000                     transaction version 2
@@ -170,7 +170,7 @@ record := keylen keytype keydata valuelen value</code></pre>
 00 00                           input maps 0 and 1 (empty)
 00 00                           output maps 0 and 1 (empty)</code></pre>
         <p>The Creator knows only the transaction, so all of it sits in the global map, and the four empty maps are slots for later roles. These are some of the records an Updater and a Signer put into them later (key, then value):</p>
-        <pre><code>input 0:
+        <pre><code class="language-text">input 0:
 01 03 | 04 01000000                            SIGHASH_TYPE: SIGHASH_ALL
 22 06 029583bf…ab96e07f                        BIP32_DERIVATION, keyed by a 33-byte public key
       | 10 d90c6a4f 00000080 00000080 00000080       master fingerprint d90c6a4f, path m/0'/0'/0'
@@ -212,7 +212,7 @@ input 1:
         <p><strong>The problem.</strong> In v0 the transaction is fixed at creation. <code>UNSIGNED_TX</code> is the PSBT's identity, so adding an input or output means building a new transaction and therefore a new PSBT; Bitcoin Core's <code>joinpsbts</code> merges PSBTs exactly this way. Nothing in v0 records which changes existing signatures would survive. Protocols that build a transaction together, such as coinjoins, payjoins, dual-funded Lightning channels and swaps, need to add inputs and outputs to a PSBT that others have already seen, and sometimes already signed with <code>ANYONECANPAY</code>.</p>
         <p><strong>The change.</strong> v2 removes <code>UNSIGNED_TX</code> and stores each part of the transaction in the map it belongs to. The version, fallback lock time and counts go in the global map; the outpoint, sequence and lock-time requirements in each input map; the amount and script in each output map. As a side effect, everything about an input or output now lives in one place. <code>PSBT_GLOBAL_VERSION</code> must be 2, v0 must not contain v2 fields, and v2 must not contain <code>UNSIGNED_TX</code>, so neither version can be mistaken for the other. (There is no version 1: v0 had been informally called "v1", so the BIP skipped the number.)</p>
         <p>The smallest valid v2 PSBT in BIP370's test vectors, 145 bytes:</p>
-        <pre><code>70 73 62 74 ff                  magic
+        <pre><code class="language-text">70 73 62 74 ff                  magic
 01 02 | 04 02000000             TX_VERSION = 2
 01 04 | 01 01                   INPUT_COUNT = 1
 01 05 | 01 02                   OUTPUT_COUNT = 2
@@ -234,7 +234,7 @@ input 1:
         <p>The flags track what existing signatures still allow. After signing, a Signer must clear bit 0 if its signature doesn't use <code>ANYONECANPAY</code>, clear bit 1 unless it used <code>SIGHASH_NONE</code>, and set bit 2 if it used <code>SIGHASH_SINGLE</code>. A Constructor must check the flags before adding anything. It must refuse an input whose lock-time type is incompatible with the existing inputs, or one that would change the lock time once signatures exist. When bit 2 is set, it must keep each <code>SIGHASH_SINGLE</code> input at the same index as its output, so anything inserted before such an input needs a matching output inserted before its output. A Constructor closes the transaction by clearing the flags or removing the field.</p>
         <h3>Lock time</h3>
         <p>In v2, inputs state requirements instead of the transaction carrying a single lock time. <code>REQUIRED_HEIGHT_LOCKTIME</code> and <code>REQUIRED_TIME_LOCKTIME</code> give the minimum block height or timestamp an input needs; an input that works with either can set both. The transaction's lock time is then derived:</p>
-        <pre><code>def determine_locktime(fallback, inputs):
+        <pre><code class="language-python">def determine_locktime(fallback, inputs):
     """inputs: one (required_time, required_height) pair per input, None where absent."""
     constrained = [i for i in inputs if i != (None, None)]
     if not constrained:
@@ -262,7 +262,7 @@ input 1:
       </div>
       <!-- RELATED:START -->
       <aside class="related" aria-label="Related reading">
-        <span class="section-label">// RELATED READING</span>
+        <span class="section-label">RELATED READING</span>
         <ul class="related-list">
           <li><a href="/notes/blockchain/bitcoin-script-for-ethereum-developers/">Bitcoin Script for Ethereum Developers</a><span>Bitcoin for EVM engineers: the UTXO model, transactions byte by byte, Script, SegWit, Taproot and five generations of multisig, from P2SH to MuSig2.</span></li>
         </ul>
